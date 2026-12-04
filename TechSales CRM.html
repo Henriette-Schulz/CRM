@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bearbeitbarer CRM-Prototyp für die Gruppenarbeit Projektmanagement der TechSales Solutions GmbH.">
+<title>TechSales CRM</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f8;--paper:#fff;--ink:#172634;--muted:#526576;--line:#dfE7eb;--nav:#102430;--nav-soft:#1d3844;--accent:#087c6e;--accent-dark:#066457;--mint:#dff5ef;--shadow:0 1px 2px #112c3810;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}a{color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid #1f9989;outline-offset:3px}h1,h2,h3,p{margin:0}svg{vertical-align:middle;flex-shrink:0}svg.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.skip{position:fixed;left:1rem;top:-6rem;z-index:30;background:#fff;padding:.6rem 1rem}.skip:focus{top:1rem}
+.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:var(--nav);color:#d8e6e9;display:flex;flex-direction:column;z-index:5;overflow-y:auto;padding:25px 16px 16px}.brand{display:flex;align-items:center;gap:12px;padding:2px 6px 24px;text-decoration:none}.brand b{display:block;color:white;font-size:1.29rem;line-height:1.15;letter-spacing:-.6px}.brand small,.sidebar-footer small{display:block;color:#a6bbc3;font-size:.81rem;margin-top:3px}.brand-mark{width:40px;height:40px;border-radius:12px;background:#a5ecda;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding-bottom:10px}.brand-mark i{display:block;width:4px;background:#16453f;border-radius:3px}.brand-mark i:nth-child(1){height:8px}.brand-mark i:nth-child(2){height:14px}.brand-mark i:nth-child(3){height:20px}.nav-label{display:block;color:#99b2bd;margin:22px 10px 7px;font-size:.7rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.nav-link{position:relative;display:flex;align-items:center;gap:11px;padding:9px 10px;margin-bottom:3px;min-height:42px;border-radius:8px;text-decoration:none;font-size:.91rem;font-weight:560}.nav-link:hover{background:#1a3441;color:#fff}.nav-link[aria-current="page"]{background:#23434c;color:#c3f6e8}.nav-link[aria-current="page"]::before{content:"";position:absolute;left:0;top:11px;bottom:11px;border-left:3px solid #85e7cb;border-radius:3px}.sidebar-footer{display:flex;flex-shrink:0;align-items:center;gap:10px;border-top:1px solid #36515b;margin-top:auto;padding:17px 5px 0;font-size:.83rem}.avatar{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e4f2f1;color:#12695d;font-weight:750;font-size:.72rem}.avatar.identity{background:#244751;color:#b5eee1}
+.workspace{margin-left:230px}.topbar{height:67px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 33px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:3}.breadcrumb,.top-actions,.actions{display:flex;gap:12px;align-items:center}.breadcrumb{font-size:.875rem;color:var(--muted)}.breadcrumb b{color:var(--ink)}.slash{color:#708493}.menu-button{display:none!important}.top-actions svg,.actions svg{width:17px;height:17px}.primary,.secondary,.search-button,.icon-button,.plain-button{border:1px solid transparent;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;font-weight:670;min-height:40px;padding:8px 13px;text-decoration:none;white-space:nowrap}.primary{background:var(--accent);color:white;box-shadow:var(--shadow)}.primary:hover{background:var(--accent-dark)}.secondary,.search-button{background:#fff;border-color:#d8e3e7;color:var(--ink)}.secondary:hover,.search-button:hover{background:#eff6f6}.search-button{color:var(--muted);justify-content:flex-start;min-width:134px}.icon-button,.plain-button{background:transparent;color:var(--muted)}.icon-button{width:38px;padding:7px}.icon-button:hover,.plain-button:hover{background:#edf3f4;color:var(--ink)}.plain-button{min-height:36px;color:var(--accent-dark);padding:5px 8px}
+main{max-width:1530px;margin:0 auto;padding:32px 33px 52px}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:25px}.heading h1{font-size:clamp(1.75rem,2.4vw,2.36rem);letter-spacing:-.045em;line-height:1.12;font-weight:760}.heading p{color:var(--muted);margin-top:7px;font-size:.96rem;max-width:74ch}.date-tag,.badge{display:inline-flex;align-items:center;gap:6px;border-radius:100px;font-size:.78rem;font-weight:680;line-height:1.3;padding:6px 9px;white-space:nowrap}.date-tag{background:#e8eff2;color:#435968}.date-tag svg{width:15px;height:15px}.badge{background:#eaf1f4;color:#395360}.badge[data-tone="mint"]{background:#dff5ee;color:#126656}.badge[data-tone="blue"]{background:#e4eefb;color:#305494}.badge[data-tone="lilac"]{background:#f0eafa;color:#654792}.badge[data-tone="gold"]{background:#fcf0d7;color:#82581b}.badge[data-tone="rose"]{background:#fae8e7;color:#913b35}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}.kpi,.panel,.board-col{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.kpi{padding:16px 16px 14px;min-width:0}.kpi strong{display:block;font-size:clamp(1.4rem,2.1vw,1.9rem);line-height:1.1;letter-spacing:-.04em;margin:12px 0 5px;font-variant-numeric:tabular-nums}.kpi p{font-size:.79rem;color:var(--muted)}.kpi-head{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.865rem;font-weight:690}.metric-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e5f4f1;color:#08776c;flex-shrink:0}.metric-icon.blue{background:#e8effa;color:#355ca0}.metric-icon.lilac{background:#f0eafa;color:#72549e}.metric-icon.gold{background:#fbf0d9;color:#895b19}.metric-icon svg{width:17px;height:17px}.dash-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-bottom:20px}.panel{min-width:0}.panel-head{padding:17px 19px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2,.panel h2{font-size:1.08rem;letter-spacing:-.018em;line-height:1.3}.panel-head p,.sub{color:var(--muted);font-size:.82rem;margin-top:4px}.panel-pad{padding:17px 19px}.chart{display:grid;gap:13px;min-height:290px;align-content:space-evenly;padding:4px 19px 20px}.bar-row{display:grid;grid-template-columns:minmax(125px,1.3fr) minmax(35px,1fr) 83px;gap:10px;align-items:center;font-size:.82rem;line-height:1.22}.bar-row b{text-align:right;font-size:.82rem;font-variant-numeric:tabular-nums}.bar-track{height:9px;border-radius:8px;background:#edf2f3;overflow:hidden}.bar-fill{height:100%;border-radius:8px;background:var(--bar,#0c8b7b)}.activity-list{padding:0 19px 9px}.activity-item{display:flex;gap:10px;align-items:center;min-height:57px;border-top:1px solid #edf1f3;padding:7px 0}.activity-item:first-child{border-top:0}.activity-info{flex:1;min-width:0}.activity-info b{display:block;font-size:.835rem}.activity-info small{color:var(--muted);font-size:.77rem}.activity-item .metric-icon{width:30px;height:30px}.activity-item button{padding:0;text-align:left;border:0;background:transparent;color:var(--ink)}.activity-item button:hover{color:var(--accent-dark)}
+.table-panel{overflow:hidden}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:.875rem}th{font-size:.78rem;color:#4f6472;font-weight:700;background:#f6f9fa}th,td{padding:11px 15px;border-bottom:1px solid #e8eef0;vertical-align:middle}th:first-child,td:first-child{padding-left:19px}th:last-child,td:last-child{padding-right:19px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfb}.table-link{font:inherit;font-weight:690;color:#075e54;background:none;border:0;padding:0;text-align:left}.table-link:hover{text-decoration:underline}.cell-secondary{display:block;color:var(--muted);font-size:.77rem;margin-top:2px}.number{text-align:right;font-variant-numeric:tabular-nums}.filters{display:flex;align-items:end;gap:11px;flex-wrap:wrap;margin:0 0 16px}.filters label{display:grid;gap:4px;color:var(--muted);font-size:.8rem;font-weight:650}.field-search{width:min(270px,75vw)}input,select,textarea{border:1px solid #cbd9df;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);min-height:41px;width:100%;font-size:.91rem}textarea{resize:vertical;min-height:88px}input::placeholder,textarea::placeholder{color:#617684}.empty{padding:23px 19px;color:var(--muted);font-size:.9rem}.notice{padding:12px 15px;margin:0 0 18px;border:1px solid #d5e6e9;background:#edf6f6;border-radius:9px;color:#365362;font-size:.86rem}.section-gap{margin-top:19px}.wrap{white-space:normal;min-width:160px}.board{display:grid;grid-template-columns:repeat(5,minmax(166px,1fr));gap:11px;overflow-x:auto;padding-bottom:8px}.board-col{min-height:170px;padding:10px;background:#eef3f4}.board-header{border-top:3px solid var(--stage);padding:8px 2px 9px}.board-header h2{font-size:.88rem;line-height:1.3}.board-header p{font-size:.76rem;color:var(--muted);margin-top:3px}.deal-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:8px;margin-bottom:8px;padding:9px;color:var(--ink)}.deal-card:hover{border-color:var(--accent);background:#f9fefd}.deal-card strong,.deal-card span{display:block;font-size:.79rem;overflow-wrap:anywhere}.deal-card span{color:var(--muted);margin:2px 0 6px}.deal-card b{font-size:.82rem}.board-empty{color:var(--muted);font-size:.78rem;padding:3px}.split,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}.info-card{padding:16px 19px}.info-card .metric-icon{margin-bottom:10px}.info-card h2,.info-card h3{font-size:1rem;margin-bottom:5px}.info-card p,.info-card ul{font-size:.9rem;color:var(--muted)}.info-card ul{margin:5px 0 0;padding-left:19px}.info-card li+li{margin-top:4px}.flex-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.org-profile{display:flex;align-items:flex-start;gap:14px}.org-profile .metric-icon{width:43px;height:43px}.org-profile h2{font-size:1.24rem}.org-profile p{color:var(--muted);margin-top:6px;font-size:.91rem}.section-title{font-size:1.12rem;margin:20px 0 9px}.checklist{display:grid;gap:8px;margin-top:12px}.checklist div{padding:9px 11px;background:#f3f7f8;border-radius:7px;font-size:.85rem}.checklist b{display:block}.checklist span{color:var(--muted)}.role-form{display:grid;gap:10px}.role-input{display:grid;gap:4px;font-size:.82rem}.totals td{background:#edf7f4;font-weight:730}.source-note{margin-top:15px;color:var(--muted);font-size:.8rem}
+#modal{padding:0;border:1px solid var(--line);border-radius:15px;width:min(610px,calc(100% - 24px));max-height:calc(100% - 28px);color:var(--ink);box-shadow:0 24px 70px #112c3850}#modal::backdrop{background:#12263185}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;padding:17px 21px 13px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:1.3rem;letter-spacing:-.035em;line-height:1.22;margin-top:6px}.modal-body{padding:16px 21px}.modal-footer{display:flex;align-items:center;justify-content:flex-end;gap:9px;padding:13px 21px;border-top:1px solid var(--line)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid label{display:grid;gap:4px;font-size:.85rem;font-weight:630}.form-grid .wide{grid-column:1/-1}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0}.detail-grid div{background:#f3f7f8;padding:9px 11px;border-radius:7px;overflow-wrap:anywhere}.detail-grid dt{font-size:.76rem;color:var(--muted)}.detail-grid dd{margin:2px 0 0;font-weight:620;font-size:.9rem}.detail-note{margin:12px 0 0;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.detail-note b{display:block;font-size:.79rem;color:var(--muted);margin-bottom:3px}.detail-links{margin-top:12px;display:grid;gap:8px}.search-results{display:grid;gap:6px;margin-top:11px;max-height:300px;overflow:auto}.search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);background:#f8fbfb;border-radius:8px;padding:9px 11px;color:var(--ink)}.search-result:hover{border-color:var(--accent)}.search-result small{color:var(--muted)}.toast{position:fixed;right:22px;bottom:19px;z-index:10;background:#153b43;color:white;border-radius:9px;padding:10px 15px;max-width:calc(100% - 44px);box-shadow:0 6px 28px #12263145;font-size:.88rem}.toast:empty{display:none}.error{color:#8e352e;font-size:.86rem;margin:10px 0 0}.error:empty{display:none}
+@media(max-width:1120px){.topbar,main{padding-left:22px;padding-right:22px}.sidebar{width:201px}.workspace{margin-left:201px}.kpis{gap:10px}.kpi{padding:12px}.dash-grid{gap:13px}.bar-row{grid-template-columns:minmax(100px,1.2fr) minmax(25px,1fr) 75px;gap:7px}.cards.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:895px){.dash-grid{grid-template-columns:1fr}.chart{min-height:205px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bar-row{grid-template-columns:minmax(122px,1fr) minmax(60px,2fr) 88px}}
+@media(max-width:695px){.sidebar{display:none;width:min(255px,80vw);top:56px;box-shadow:18px 0 60px #10243055}.sidebar.open{display:flex}.workspace{margin-left:0}.topbar{height:56px;padding:0 12px}.breadcrumb{gap:6px}.breadcrumb>span{display:none}.menu-button{display:inline-flex!important}.top-actions{gap:5px}.search-button{min-width:0}.search-button>span:nth-child(2){display:none}.top-add{padding:6px 8px}.top-add svg{width:14px}.heading{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:17px}.heading p{font-size:.89rem}main{padding:21px 13px 32px}.kpi strong{font-size:1.5rem}.kpi-head{font-size:.78rem}.kpi p{font-size:.75rem}.kpi .metric-icon{width:26px;height:26px}.bar-row{grid-template-columns:minmax(110px,1.1fr) minmax(25px,1fr) 72px;font-size:.78rem}.bar-row b{font-size:.76rem}.split,.cards,.cards.three{grid-template-columns:1fr}.filters{gap:8px}.field-search{width:min(260px,84vw)}}
+@media(max-width:370px){.form-grid,.detail-grid{grid-template-columns:1fr}.top-actions .search-button{padding:7px}.kpi{padding:9px}.kpi strong{font-size:1.27rem}.panel-head{padding:13px 12px 10px}.chart{padding-left:12px;padding-right:12px}.bar-row{grid-template-columns:1fr 38px 70px}}
+
+[hidden]{display:none!important}.sidebar{padding-top:20px}.brand{padding-bottom:13px}.nav-label{margin:13px 10px 4px}.nav-link{padding:7px 10px;min-height:36px;margin-bottom:2px}.sidebar-footer{margin-top:auto;margin-bottom:2px}.nav-link svg{width:17px;height:17px}.top-role{min-width:0;max-width:230px}.top-role span{overflow:hidden;text-overflow:ellipsis}.wrap-actions{flex-wrap:wrap}.primary:disabled,.secondary:disabled{opacity:.5}.panel-pad{overflow-wrap:anywhere}.panel-pad .sub:first-child{margin-top:0}.panel-pad ul{margin:.5rem 0 1rem;padding-left:1.25rem}.panel-pad li+li{margin-top:.35rem}.three-kpis,.profile-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-kpis{margin-top:15px}.profile-kpis .kpi strong{font-size:clamp(1rem,2vw,1.42rem)}.profile-kpis .kpi p{overflow-wrap:anywhere}.bars-compact{min-height:175px}.modal-footer{flex-wrap:wrap}.wide-modal{width:min(840px,calc(100% - 24px))!important}.detail-note{line-height:1.55}.form-hint{margin-bottom:13px;color:var(--muted);font-size:.875rem}.form-grid label small{font-weight:400}.form-grid label.wide>select,.form-grid label.wide>textarea{width:100%}.form-grid .booking-fields{grid-column:1/-1}.timeline{display:grid;gap:0;padding:0 18px 10px}.timeline article{padding:9px 0;border-top:1px solid var(--line);font-size:.89rem}.timeline article:first-child{border-top:0}.timeline article p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.timeline article small{color:var(--muted)}.pipeline-board{grid-template-columns:repeat(var(--phase-count),minmax(174px,1fr))}.inline-details{margin-bottom:13px}.inline-details summary,.compact-details summary{cursor:pointer;color:var(--accent-dark);font-weight:690}.inline-details summary{padding:12px 16px}.inline-details[open] summary{border-bottom:1px solid var(--line)}.compact-details summary{font-size:.77rem}.compact-details p{white-space:normal;margin-top:3px;max-width:200px}.phase-fields{padding:12px 13px;background:#f4f8f8;border-radius:8px;margin:10px 0}.phase-fields .actions{margin-top:7px}.phase-fields .actions .secondary{min-height:33px;padding:4px 8px;font-size:.81rem}.document-preview{margin:12px 0;padding:15px 18px;background:#f4f8f8;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font-size:.91rem;overflow-wrap:anywhere}.slot-list{padding-left:22px;margin:12px 0 9px}.booking-fields{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:0}.booking-fields legend{font-size:.84rem;font-weight:650}.choice-row,.form-grid .choice-row{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:.91rem}.choice-row input{width:17px;height:17px;min-height:0;margin:3px 1px 0;accent-color:var(--accent);flex:0 0 auto}.choice-row small,.role-node small{display:block;color:var(--muted);font-size:.79rem;margin-top:2px}.role-tree-wrap{padding:0 12px 0 17px;overflow-x:auto}.role-tree{list-style:none;padding-left:23px;margin:0;min-width:257px}.role-tree.root{padding-left:0}.role-tree li{position:relative;padding-left:11px;margin:6px 0}.role-tree li::before{content:"";position:absolute;left:0;top:-7px;bottom:-6px;border-left:1px solid #c0d0d5}.role-tree li::after{content:"";position:absolute;left:0;top:17px;width:10px;border-top:1px solid #c0d0d5}.role-tree li:last-child::before{bottom:auto;height:25px}.role-tree.root>li{padding-left:0}.role-tree.root>li::before,.role-tree.root>li::after{display:none}.role-node{display:flex;align-items:center;gap:10px;padding:5px 8px;min-height:39px;background:#f4f8f8;border-radius:8px}.role-node strong{font-size:.9rem}.role-node .plain-button{margin-left:auto;font-size:.78rem}.role-node small{margin-top:0}.data-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.data-flow p{font-size:.9rem}.reference-links{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:8px}.reference-links a{color:var(--accent-dark);font-size:.86rem}.progress-rail{width:100%;height:13px;margin:13px 0 8px;accent-color:var(--accent)}.training-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.training-list .plain-button{font-size:.78rem;padding:4px}.filters>.secondary{font-size:.83rem}.kpi strong{overflow-wrap:anywhere}#pbi-frame iframe{margin-top:15px;width:100%;height:min(75vh,690px);border:1px solid var(--line);border-radius:8px}
+@media(max-width:900px){.topbar{padding:0 13px}.top-actions{gap:7px}.top-role{max-width:160px}.data-flow{gap:8px}.data-flow .info-card{padding:12px}.profile-kpis{gap:7px}.profile-kpis .kpi-head{font-size:.77rem}}
+@media(max-width:695px){.top-role{padding:6px 7px}.top-role span{display:none}.three-kpis,.profile-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.data-flow{grid-template-columns:1fr}.sidebar{padding-top:12px}.sidebar-footer{margin-top:8px}.nav-label{margin-top:11px}.phase-fields{padding:10px}.role-tree{padding-left:10px}.modal-body,.modal-footer{padding:12px 14px}.role-node .metric-icon{display:none}.pipeline-board{grid-template-columns:repeat(var(--phase-count),minmax(172px,1fr))}}
+.conversation-button{border-color:#d6d3e9;background:#f5f2fb;color:#51417c}.conversation-button:hover{background:#eee9f8;color:#403166}.conversation-sources{padding:9px 11px;background:#f4f8f8;border-radius:8px}.conversation-sources summary{cursor:pointer;font-size:.85rem;font-weight:650}.conversation-sources[open] .form-grid{margin-top:9px}.conversation-sources input[type="file"]{min-width:0}.conversation-draft{min-width:0;margin:6px 0 0;padding:12px 14px;border:1px solid #d5e6e9;border-radius:8px;background:#f4faf9}.conversation-draft legend{color:var(--accent-dark);font-weight:680;padding:0 6px}.conversation-draft textarea{min-height:180px;font-weight:400}.conversation-status:empty{display:none}.conversation-status:not(:empty){margin:0}.modal-body:has(.conversation-draft) textarea[name="transcript"]{min-height:125px;font-weight:400}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt</a>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#uebersicht"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><b>TechSales</b><small>Solutions GmbH</small></span></a>
+  <nav id="navigation" aria-label="Hauptnavigation"></nav>
+  <div class="sidebar-footer"><div class="avatar identity">TS</div><div><b>TechSales CRM</b><small>Lokaler Prototyp</small></div></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><div class="breadcrumb"><button type="button" class="icon-button menu-button" id="menu" aria-label="Navigation öffnen" aria-controls="sidebar" aria-expanded="false"></button><span>Arbeitsbereich</span><span aria-hidden="true" class="slash">/</span><b id="location-label">Übersicht</b></div><div class="top-actions"><button type="button" class="search-button" data-action="search" aria-label="Suchen"><span class="search-icon"></span><span>Suchen</span></button><button id="role-indicator" type="button" class="secondary top-role" data-action="switch-role"></button><button type="button" id="global-add" class="primary top-add" data-action="new-deal"><span class="add-icon"></span> Deal anlegen</button></div></header>
+  <main id="content" tabindex="-1"></main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-inner"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>Bitte aktiviere JavaScript, um den CRM-Prototyp zu öffnen.</noscript>
+<script>
+'use strict';
+
+const icons = {
+  sparkles:'<path d="M10 3c1.1 3.8 2.2 4.9 6 6-3.8 1.1-4.9 2.2-6 6-1.1-3.8-2.2-4.9-6-6 3.8-1.1 4.9-2.2 6-6Zm8 9v6m-3-3h6M5 16v5m-2.5-2.5h5"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  building:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m5 9v-2a4 4 0 0 0-3-4"/>',
+  contact:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1m3-6h3m-3 4h3"/>',
+  columns:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/>',
+  chart:'<path d="M3 3v18h18M8 16v-3m5 3V9m5 7V5"/>',
+  heart:'<path d="M20.8 5a5 5 0 0 0-7.1 0L12 6.7 10.3 5a5 5 0 0 0-7.1 7.1l1.7 1.7 7.1 7.1 7.1-7.1 1.7-1.7a5 5 0 0 0 0-7.1Z"/>',
+  clipboard:'<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 11h6m-6 4h6"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  euro:'<path d="M18 5a6 6 0 0 0-4-1.5c-3.5 0-6 3.2-6 8.5s2.5 8.5 6 8.5a6 6 0 0 0 4-1.5M5 10h10M5 14h10"/>',
+  trend:'<path d="m3 17 6-6 4 4 7-8M14 7h6v6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>', check:'<path d="m5 12 4 4L19 6"/>',
+};
+const interests = ['Cloud & IT-Infrastruktur', 'Cybersecurity', 'Prozessautomatisierung', 'Datenanalyse & BI'];
+const owners = ['Vertrieb Nord', 'Vertrieb Süd', 'Key Account'];
+const standardStages = {
+  erstgespraech: {name:'Termin vereinbart', chance:20, color:'#77998f', tone:'mint'},
+  qualifiziert: {name:'Qualifiziert', chance:40, color:'#4d9d90', tone:'blue'},
+  demo: {name:'Demo / Proof of Concept', chance:60, color:'#288f83', tone:'lilac'},
+  angebot: {name:'Angebot versendet', chance:75, color:'#107e72', tone:'gold'},
+  verhandlung: {name:'Verhandlung', chance:90, color:'#056256', tone:'mint'},
+  gewonnen: {name:'Gewonnen', chance:100, tone:'mint'},
+  verloren: {name:'Verloren', chance:0, tone:'rose'},
+};
+
+const departments = [
+  ['Geschäftsführung','chart','Entscheidet über Budget und Zielgrößen. Prüft monatlich Pipeline, Prognose und tatsächliche Abschlüsse.'],
+  ['Marketing','heart','Erfasst Quelle und Produktinteresse, qualifiziert Anfragen vor und übergibt passende Interessenten an den Vertrieb.'],
+  ['Vertrieb','users','Pflegt Kontakte und Verkaufschancen. Jeder offene Deal hat eine verantwortliche Rolle, einen nächsten Schritt und einen Termin.'],
+  ['Presales & IT','columns','Klären technische Anforderungen, planen Demos und betreuen Tests. IT unterstützt außerdem Migration und Betrieb.'],
+  ['Customer Success & Support','contact','Übernimmt gewonnene Deals, plant Onboarding und Check-ins und dokumentiert Kundenziele und Verlängerungen.'],
+  ['Finanzen & Controlling','euro','Prüft Angebotskonditionen, bestätigt Ist-Umsätze und gleicht sie mit der Vertriebsprognose ab.'],
+];
+const retentionIdeas = [
+  ['Kick-off und Übergabe','Bis 5 Werktage nach Abschluss','Customer Success','Ziele, Ansprechpartner und Erfolgskriterien festhalten.','Kick-off-Quote innerhalb von 5 Werktagen'],
+  ['Onboarding und Nutzertraining','Bis 30 Tage nach Abschluss','Customer Success','Admin-Training und Kurzanleitung zum vereinbarten Anwendungsfall anbieten.','Anteil erreichter Onboarding-Meilensteine'],
+  ['Nutzungscheck und Feedback','Nach 60 Tagen, danach quartalsweise','Customer Success','Nutzung und Supportfälle besprechen, Feedback erfassen und Maßnahmen vereinbaren.','Kundenzufriedenheit (CSAT)'],
+  ['Verlängerung vorbereiten','90 Tage vor Vertragsende','Vertrieb / Key Account','Vertragsumfang prüfen und ein passendes Verlängerungsgespräch terminieren.','Verlängerungsquote'],
+];
+const productActions = [
+  'Cloud & IT-Infrastruktur · Kapazität und Service-Level im Nutzungscheck besprechen.',
+  'Cybersecurity · Schulung und Review der Sicherheitsberichte anbieten.',
+  'Prozessautomatisierung · Eingesparte Bearbeitungszeit messen und weitere Prozesse prüfen.',
+  'Datenanalyse & BI · Nutzung der Dashboards prüfen und Rollen schulen.',
+];
+const seedRows = [
+  ['Auenwerk Logistik GmbH','Logistik','Stuttgart',0,'Lea','Winter','IT-Leitung',0,'Cloud-Migration für Lagerstandorte','verhandlung',48000,23,2,'Rollout-Reihenfolge und Supportzeiten final abstimmen.','Fünf Lager sollen auf einer gemeinsamen Cloud-Plattform arbeiten. Die IT bevorzugt einen gestaffelten Rollout. Offener Punkt ist die Freigabe durch den Einkauf.'],
+  ['Bergfaden Maschinenbau GmbH','Industrie','Ulm',2,'Jonas','Kern','Leitung Produktion',1,'Digitale Freigaben in der Produktion','angebot',36000,33,3,'Angebot mit Produktionsleitung besprechen.','Medienbrüche bei Fertigungsfreigaben verursachen Wartezeiten. Der Pilot soll eine Linie abdecken. Der Betriebsrat prüft die Prozessänderung.'],
+  ['Kieselspur Handel KG','Großhandel','Hamburg',3,'Mira','Feld','Leitung Controlling',0,'Umsatzdashboard für Filialen','demo',28000,44,5,'Dashboard-Demo mit Beispielkennzahlen durchführen.','Die Filialleitungen konsolidieren Umsatzdaten bisher manuell. Für die Demo sind Soll-Ist-Vergleich und Retourenquote vereinbart.'],
+  ['Silberufer Medizintechnik GmbH','Medizintechnik','Tübingen',1,'Nora','Voss','IT-Sicherheitsleitung',2,'Schutz für Arbeitsplatzgeräte','verhandlung',54000,19,1,'Entscheidungstermin mit Einkauf und IT bestätigen.','Der Schutz für 260 Endgeräte wurde im Pilot getestet. Offen ist die vertragliche Regelung für Support und Reaktionszeiten.'],
+  ['Lindenstrom Energie GmbH','Energie','Karlsruhe',3,'Tim','Sommer','Leitung Datenmanagement',1,'BI für Service und Betrieb','qualifiziert',42000,60,8,'Datenquellen und zwei Startberichte definieren.','Drei Fachsysteme liefern Daten für Service und Betrieb. Die Leitung bestätigt Bedarf und ein erstes Budget. Datenqualität wird im Workshop geprüft.'],
+  ['Feldbogen Bau GmbH','Bauwesen','Freiburg',0,'Jana','Berger','IT-Koordination',1,'Cloud-Backup für Projektdateien','erstgespraech',19000,74,7,'Anforderungen an Wiederherstellung erheben.','Projektteams arbeiten standortübergreifend mit großen Dateien. Budget, Datenvolumen und notwendige Wiederherstellungszeit sind offen.'],
+  ['Hafenquell Großhandel GmbH','Großhandel','Bremen',2,'Emil','Franke','Leitung Auftragsservice',0,'Automatisierte Auftragsfreigabe','demo',32000,48,4,'Freigabeworkflow anhand eines Musterauftrags zeigen.','Eingehende Aufträge werden per E-Mail freigegeben. Die Demo zeigt Vertretungsregeln, Protokollierung und Freigabegrenzen.'],
+  ['Waldtakt Mobilität GmbH','Mobilität','München',1,'Lina','Seidel','IT-Leitung',2,'Zugriffsmanagement für Partner','angebot',61000,37,6,'Angebot und Pilotumfang mit Einkauf prüfen.','Externe Partner brauchen zeitlich beschränkte Zugriffe. Anforderungen und Pilotumfang sind abgestimmt. Die Konditionen liegen dem Einkauf vor.'],
+  ['Neckarfunke Werkstoffe GmbH','Industrie','Heilbronn',3,'Paul','Lenz','Leitung Qualität',1,'Qualitätskennzahlen zentral auswerten','qualifiziert',24000,62,9,'Datenfelder für Ausschuss und Nacharbeit prüfen.','Qualitätsberichte werden in Excel gepflegt. Die Qualitätsleitung ist Sponsorin des Vorhabens. Die Integration in das BI-Modell ist zu prüfen.'],
+  ['Morgenhain Services GmbH','Dienstleistungen','Berlin',2,'Eva','Link','Leitung Operations',0,'Digitales Onboarding für neue Teams','erstgespraech',17000,82,10,'Erstgespräch zu Übergaben und Freigaben führen.','Wiederkehrende Aufgaben werden manuell per E-Mail vergeben. Im Erstgespräch sollen Prozessumfang und erwartete Zeitersparnis geklärt werden.'],
+];
+
+
+
+const sections = {
+  uebersicht: ['Übersicht', 'grid'], interessenten: ['Firmen', 'building'], kontakte: ['Kontakte', 'users'],
+  pipeline: ['Vertriebspipeline', 'columns'], akquise: ['Kundengewinnung', 'trend'], kundenbindung: ['Kundenbindung', 'heart'],
+  management: ['Management', 'chart'], prognose: ['Prognose', 'euro'], unternehmen: ['Unternehmen & Rollen', 'contact'],
+  onboarding: ['Einarbeitung', 'clipboard'], projektplan: ['Wasserfall-Projektplan', 'calendar'],
+  daten: ['Daten & Schnittstellen', 'columns'], protokoll: ['Protokoll & Tests', 'check'],
+};
+const navGroups = [
+  ['Vertrieb',['uebersicht','interessenten','kontakte','pipeline','akquise','kundenbindung']],
+  ['Steuerung',['management','prognose','unternehmen','onboarding','projektplan']],
+  ['Administration',['daten','protokoll']],
+];
+const storageKey = 'techsales-crm-gruppenarbeit-v1';
+const defaultPipeline = 'standard';
+const closedStageIds = ['gewonnen','verloren'];
+const blueprint = [
+  ['erstgespraech','Ansprechpartner bekannt, Termin bestätigt.'],
+  ['qualifiziert','Bedarf, Budgetrahmen und Entscheidungskreis geklärt.'],
+  ['demo','Anwendungsfall und Prüfkriterien für die Demo vereinbart.'],
+  ['angebot','Leistungsumfang und Konditionen dokumentiert, Angebot zugestellt.'],
+  ['verhandlung','Offene Punkte, Freigaben und Entscheidungstermin festgehalten.'],
+];
+const paymentFlags = {
+  unbekannt: ['Unbekannt',0], puenktlich: ['Zahlt pünktlich',5], offen: ['Zahlung offen',-5], verzug: ['In Zahlungsverzug',-15],
+};
+const demandFlags = {normal:['Normal',0], hoch:['Hoher Bedarf',5], pausiert:['Bedarf zurückgestellt',-10]};
+const roleScopes = {all:'Alle Firmen',teams:'Eigenes Team und Unterrollen',customers:'Nur Bestandskunden',none:'Kein Zugriff auf Firmendaten'};
+const roleRights = {admin:'Administration',read:'Lesen',sales:'Vertriebsdaten bearbeiten',service:'Kundenbetreuung bearbeiten',marketing:'Kundengewinnung bearbeiten'};
+const initialRoles = [
+  {id:'admin',name:'CRM-Administration',parent:'',scope:'all',team:'',rights:'admin'},
+  {id:'management',name:'Geschäftsführung',parent:'admin',scope:'all',team:'',rights:'read'},
+  {id:'sales-lead',name:'Vertriebsleitung',parent:'management',scope:'teams',team:'',rights:'sales'},
+  {id:'sales-nord',name:'Vertrieb Nord',parent:'sales-lead',scope:'teams',team:'Vertrieb Nord',rights:'sales'},
+  {id:'sales-sued',name:'Vertrieb Süd',parent:'sales-lead',scope:'teams',team:'Vertrieb Süd',rights:'sales'},
+  {id:'sales-ka',name:'Key Account',parent:'sales-lead',scope:'teams',team:'Key Account',rights:'sales'},
+  {id:'service',name:'Customer Success',parent:'management',scope:'customers',team:'',rights:'service'},
+  {id:'marketing',name:'Marketing',parent:'management',scope:'all',team:'',rights:'marketing'},
+];
+const writeRights = {
+  sales:['companies','contacts','deals','activities','purchases','offers','appointments','acquisition','retention'],
+  service:['activities','retention'], marketing:['activities','acquisition'], read:[],
+};
+const activityTypes = ['Anruf','E-Mail','Notiz','Demo','Verhandlung','Termin','Angebot'];
+const acquisitionChannels = ['Direktansprache','Webinar','Messe','Empfehlung','Content','Partnervertrieb'];
+const formatEuro = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const formatEuroCents = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const formatDate = new Intl.DateTimeFormat('de-DE',{dateStyle:'medium'});
+const formatMonth = new Intl.DateTimeFormat('de-DE',{month:'long',year:'numeric'});
+const formatTimestamp = new Intl.DateTimeFormat('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'});
+const formatSlot = new Intl.DateTimeFormat('de-DE',{dateStyle:'full',timeStyle:'short',timeZone:'Europe/Berlin'});
+const content = document.querySelector('#content');
+const modal = document.querySelector('#modal');
+const modalInner = document.querySelector('#modal-inner');
+const toast = document.querySelector('#toast');
+const navigation = document.querySelector('#navigation');
+const menu = document.querySelector('#menu');
+const sidebar = document.querySelector('#sidebar');
+let toastTimer;
+let storageReady = true;
+let state = loadState();
+let activeRoleId = 'admin';
+try {activeRoleId = sessionStorage.getItem('techsales-role') || 'admin';} catch { /* Rolle gilt für diesen Tab. */ }
+
+const filters = {
+  interessenten:{query:'',interest:'',status:''},kontakte:{query:''},pipeline:{query:'',interest:'',pipeline:defaultPipeline},
+  prognose:{month:'',pipeline:''},management:{month:''},protokoll:{query:'',category:''},
+};
+
+function dateOffset(days=0) {
+  const date = new Date();
+  date.setDate(date.getDate()+days);
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+}
+function validDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+  const date = new Date(`${value}T12:00:00Z`);
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0,10) === value;
+}
+function showDate(value) {return validDate(value) ? formatDate.format(new Date(`${value}T12:00:00`)) : '–';}
+function showSlot(value) {return formatSlot.format(new Date(value));}
+function money(value) {return (Number.isInteger(value) ? formatEuro : formatEuroCents).format(value);}
+function cents(value) {return Math.round(Number(value)*100);}
+function amountOf(records) {return records.reduce((sum,item)=>sum+cents(item.amount),0)/100;}
+function newId() {return globalThis.crypto?.randomUUID?.() ?? `crm-${Date.now()}-${Math.random().toString(36).slice(2)}`;}
+function folded(value) {return String(value ?? '').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de-DE');}
+function match(query,...values) {const needle=folded(query);return !needle || values.some(value=>folded(value).includes(needle));}
+function sortedDeals(deals) {return [...deals].sort((a,b)=>a.close.localeCompare(b.close));}
+function makeSeed() {
+  const companies=[], contacts=[], deals=[];
+  const slugs=['auenwerk','bergfaden','kieselspur','silberufer','lindenstrom','feldbogen','hafenquell','waldtakt','neckarfunke','morgenhain'];
+  seedRows.forEach((row,index)=>{
+    const [name,industry,city,interest,first,last,role,owner,title,stage,amount,closeDays,taskDays,next,notes]=row;
+    const company=`firma-${index+1}`, contact=`person-${index+1}`;
+    companies.push({id:company,name,industry,city,interest:interests[interest],owner:owners[owner]});
+    contacts.push({id:contact,company,first,last,role,email:`${first.toLowerCase()}.${last.toLowerCase()}@${slugs[index]}.example`});
+    deals.push({id:`deal-${index+1}`,company,contact,title,stage,amount,close:dateOffset(closeDays),due:dateOffset(taskDays),next,notes});
+  });
+  return {companies,contacts,deals,retention:[],team:{}};
+}
+function upgrade(data) {
+  if (data.version === 2) return data;
+  Object.assign(data,{
+    version:2,revision:0,roles:structuredClone(initialRoles),
+    pipelines:[{id:defaultPipeline,name:'B2B-Standard',plan:'Bedarf qualifizieren, eine fachliche Demo durchführen, Angebot und Entscheidung dokumentieren.',phases:blueprint.map(([id,criterion])=>({id,name:standardStages[id].name,chance:standardStages[id].chance,criterion}))}],
+    purchases:[],activities:[],offers:[],appointments:[],acquisition:[],imports:[],audit:[],training:{},approvals:{},evaluation:[],integrations:{powerbi:'',sap:''},
+  });
+  data.deals.forEach(deal=>{deal.pipeline ||= defaultPipeline;});
+  data.companies.forEach(company=>{
+    company.payment ||= company.id === 'firma-8' ? 'verzug' : 'unbekannt';
+    company.demand ||= ['firma-2','firma-4'].includes(company.id) ? 'hoch' : 'normal';
+    company.source ||= 'Beispieldaten';
+  });
+  const existingCustomers=[
+    [{id:'kunde-birkpilot',name:'Birkpilot Services GmbH',industry:'Dienstleistungen',city:'Köln',interest:interests[0],owner:owners[0],payment:'puenktlich'},'Alina','Bach','Cloud-Backup Standortpaket',12400,-24,'Bezahlt'],
+    [{id:'kunde-klarvolt',name:'Klarvolt Anlagenbau GmbH',industry:'Industrie',city:'Augsburg',interest:interests[3],owner:owners[1],payment:'offen'},'Marek','Stein','BI-Lizenzpaket',18900,-13,'Offen'],
+  ];
+  for (const [company,first,last,product,amount,days,status] of existingCustomers) {
+    data.companies.push({...company,demand:'normal',source:'Beispieldaten'});
+    data.contacts.push({id:`${company.id}-kontakt`,company:company.id,first,last,role:'IT-Koordination',email:`it@${company.id}.example`});
+    data.purchases.push({id:`${company.id}-kauf`,company:company.id,product,amount,date:dateOffset(days),status,reference:`DEMO-${company.id.split('-')[1].toUpperCase()}`});
+  }
+  data.acquisition = [
+    {id:'akquise-webinar',company:'firma-7',title:'Webinar zu Auftragsfreigaben anbieten',channel:'Webinar',interest:interests[2],owner:owners[0],due:dateOffset(6),status:'geplant',result:''},
+    {id:'akquise-kontakt',company:'firma-6',title:'Bedarf für Backup-Workshop prüfen',channel:'Direktansprache',interest:interests[0],owner:owners[1],due:dateOffset(9),status:'in-arbeit',result:''},
+    {id:'akquise-partner',company:'firma-3',title:'Partnerempfehlung nachverfolgen',channel:'Empfehlung',interest:interests[3],owner:owners[0],due:dateOffset(-3),status:'erledigt',result:'Ansprechpartner am Controlling identifiziert. Demo ist vereinbart.'},
+  ];
+  data.activities.push({id:'demo-aktivitaet',company:'kunde-birkpilot',deal:'',kind:'Anruf',date:dateOffset(-14),title:'Erster Nutzungscheck',body:'Backup läuft an beiden Standorten. Ein kurzer Restore-Test wird für den nächsten Check vorbereitet.',role:'service',source:'Beispieldaten'});
+  return data;
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    const current = upgrade(raw ? JSON.parse(raw) : makeSeed());
+    if (!raw || JSON.parse(raw).version !== current.version) localStorage.setItem(storageKey,JSON.stringify(current));
+    return current;
+  } catch {
+    storageReady=false;
+    return upgrade(makeSeed());
+  }
+}
+function notify(message) {
+  clearTimeout(toastTimer);
+  toast.textContent=message;
+  toastTimer=setTimeout(()=>{toast.textContent='';},5600);
+}
+function rowBy(type,id,data=state) {return data[type].find(item=>item.id === id);}
+function role() {return rowBy('roles',activeRoleId) ?? rowBy('roles','admin');}
+function isAdmin() {return role().rights === 'admin';}
+function canWrite(entity) {return isAdmin() || (writeRights[role().rights] ?? []).includes(entity);}
+function descendants(id,data=state,visited=new Set([id])) {
+  for (const child of data.roles.filter(item=>item.parent === id)) {
+    if (visited.has(child.id)) continue;
+    visited.add(child.id);
+    descendants(child.id,data,visited);
+  }
+  return visited;
+}
+function teamsFor(subject=role(),data=state) {
+  if (subject.scope === 'all') return owners;
+  if (subject.scope !== 'teams') return [];
+  return [...descendants(subject.id,data)].map(id=>rowBy('roles',id,data)?.team).filter(Boolean);
+}
+function isCustomer(companyId,data=state) {
+  return data.purchases.some(item=>item.company===companyId) || data.deals.some(deal=>deal.company===companyId && deal.stage==='gewonnen');
+}
+function canReadCompany(company,subject=role(),data=state) {
+  if (!company) return false;
+  if (subject.scope==='all') return true;
+  if (subject.scope==='teams') return teamsFor(subject,data).includes(company.owner);
+  return subject.scope==='customers' && isCustomer(company.id,data);
+}
+function canReadItem(type,item,subject=role(),data=state) {
+  if (!item) return false;
+  if (type==='companies') return canReadCompany(item,subject,data);
+  if (type==='acquisition' && !item.company) return teamsFor(subject,data).includes(item.owner);
+  if (type==='offers' || type==='appointments') return canReadItem('deals',rowBy('deals',item.deal,data),subject,data);
+  return canReadCompany(rowBy('companies',item.company,data),subject,data);
+}
+function visible(type) {return state[type].filter(item=>canReadItem(type,item));}
+function readable(type,id) {const item=rowBy(type,id);return canReadItem(type,item) ? item : undefined;}
+function companyFor(record,data=state) {return rowBy('companies',record.company,data);}
+function nameOf(contact) {return contact ? `${contact.first} ${contact.last}` : '–';}
+function pipelineFor(deal,data=state) {return rowBy('pipelines',deal.pipeline || defaultPipeline,data);}
+function phaseFor(deal,data=state) {
+  if (closedStageIds.includes(deal.stage)) return standardStages[deal.stage];
+  return pipelineFor(deal,data)?.phases.find(phase=>phase.id===deal.stage);
+}
+function isOpen(deal) {return !closedStageIds.includes(deal.stage);}
+function probabilityInfo(deal,data=state) {
+  const base=phaseFor(deal,data)?.chance ?? 0;
+  if (!isOpen(deal)) return {base,value:base,adjustments:[]};
+  const company=companyFor(deal,data) ?? {};
+  const adjustments=[paymentFlags[company.payment] ?? paymentFlags.unbekannt,demandFlags[company.demand] ?? demandFlags.normal].filter(([,delta])=>delta!==0);
+  const value=Math.min(99,Math.max(1,base+adjustments.reduce((sum,[,delta])=>sum+delta,0)));
+  return {base,value,adjustments};
+}
+function weightedCents(deal,data=state) {return Math.round(cents(deal.amount)*probabilityInfo(deal,data).value/100);}
+function weighted(deal) {return weightedCents(deal)/100;}
+function forecast(deals) {return deals.reduce((sum,deal)=>sum+weightedCents(deal),0)/100;}
+function addAudit(data,category,summary,record='') {
+  data.audit.unshift({id:newId(),at:new Date().toISOString(),role:role().name,category,summary,record});
+  if (data.audit.length>1200) data.audit.length=1200;
+}
+function commit(category,summary,mutation=()=>{},record='') {
+  const next=structuredClone(state);
+  mutation(next);
+  addAudit(next,category,summary,record);
+  next.revision=(state.revision || 0)+1;
+  try {
+    const raw=localStorage.getItem(storageKey);
+    if (storageReady && raw && (JSON.parse(raw).revision || 0)!==(state.revision || 0)) {
+      state=loadState();
+      if (modal.open) modal.close();
+      render();
+      notify('Eine andere CRM-Ansicht hat Daten geändert. Die aktuelle Version ist geladen. Bitte wiederhole die Änderung.');
+      return false;
+    }
+    localStorage.setItem(storageKey,JSON.stringify(next));
+    storageReady=true;
+  } catch {
+    storageReady=false;
+  }
+  state=next;
+  return true;
+}
+function saved(message,close=true) {
+  if (close && modal.open) modal.close();
+  render();
+  notify(storageReady ? message : `${message} Die Änderung gilt nur bis zum Neuladen.`);
+}
+function updateRecord(data,type,item) {
+  const current=rowBy(type,item.id,data);
+  if (current) Object.assign(current,item);
+  else data[type].push(item);
+}
+function formValues(form) {return Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,typeof value==='string' ? value.trim() : value]));}
+function downloadFile(filename,body,mime='text/plain;charset=utf-8') {
+  const url=URL.createObjectURL(new Blob([body],{type:mime}));
+  const anchor=document.createElement('a');
+  anchor.href=url;anchor.download=filename;anchor.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function csvText(rows) {
+  return '\uFEFF'+rows.map(row=>row.map(cell=>{
+    const text=typeof cell==='string' && /^\s*[=+\-@]/.test(cell) ? `'${cell}` : String(cell??'');
+    return `"${text.replaceAll('"','""')}"`;
+  }).join(';')).join('\r\n');
+}
+
+
+function h(value='') {return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function ic(name) {return `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">${icons[name]}</svg>`;}
+function badge(label,tone='') {return `<span class="badge" data-tone="${tone}">${h(label)}</span>`;}
+function stageBadge(deal) {return badge(phaseFor(deal)?.name ?? 'Unbekannt',deal.stage==='verloren'?'rose':deal.stage==='gewonnen'?'mint':'blue');}
+function interestBadge(label) {return badge(label,['mint','blue','gold','lilac'][interests.indexOf(label)]);}
+function paymentBadge(flag) {return badge((paymentFlags[flag] ?? paymentFlags.unbekannt)[0],{puenktlich:'mint',offen:'gold',verzug:'rose'}[flag]);}
+function action(label,name,{type='secondary',icon='',id='',disabled=false}={}) {
+  return `<button type="button" class="${type}" data-action="${name}"${id?` data-id="${h(id)}"`:''}${disabled?' disabled':''}>${icon?ic(icon):''}${h(label)}</button>`;
+}
+function linkButton(label,name,id) {return action(label,name,{type:'table-link',id});}
+function pageLink(label,hash) {return `<a class="plain-button" href="#${hash}">${h(label)}</a>`;}
+function heading(title,subtitle,controls='') {
+  return `<div class="heading"><div><h1>${h(title)}</h1><p>${h(subtitle)}</p></div>${controls?`<div class="actions wrap-actions">${controls}</div>`:''}</div>`;
+}
+function panelHead(title,subtitle='',control='') {
+  return `<div class="panel-head"><div><h2>${h(title)}</h2>${subtitle?`<p>${h(subtitle)}</p>`:''}</div>${control}</div>`;
+}
+function empty(text) {return `<div class="empty">${h(text)}</div>`;}
+function table(headers,rows,emptyMessage='Keine Einträge gefunden.',footer='') {
+  if (!rows.length) return empty(emptyMessage);
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Datentabelle"><table><thead><tr>${headers.map(header=>Array.isArray(header)?`<th scope="col" class="number">${h(header[0])}</th>`:`<th scope="col">${h(header)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${footer}</table></div>`;
+}
+function kpi(title,value,sub,icon,tone='') {
+  return `<article class="kpi"><div class="kpi-head">${h(title)}<span class="metric-icon ${tone}">${ic(icon)}</span></div><strong>${h(value)}</strong><p>${h(sub)}</p></article>`;
+}
+function option(value,label,selected) {return `<option value="${h(value)}"${String(value)===String(selected)?' selected':''}>${h(label)}</option>`;}
+function choices(values) {return values.map(value=>[value,value]);}
+function choicesFrom(record) {return Object.entries(record).map(([key,value])=>[key,Array.isArray(value)?value[0]:value]);}
+function selectFilter(page,filter,label,options,emptyLabel) {
+  const labelId=`filter-${page}-${filter}-label`;
+  return `<label><span id="${labelId}">${h(label)}</span><select aria-labelledby="${labelId}" data-filter="${filter}">${emptyLabel?option('',emptyLabel,filters[page][filter]):''}${options.map(([value,name])=>option(value,name,filters[page][filter])).join('')}</select></label>`;
+}
+function findFilter(page,label='Suchen') {return `<label>${h(label)}<input type="search" class="field-search" data-filter="query" value="${h(filters[page].query)}" placeholder="Name oder Stichwort"></label>`;}
+function interestFilter(page) {return selectFilter(page,'interest','Produktinteresse',choices(interests),'Alle Interessen');}
+function dataPanel(id,body) {return `<section class="panel table-panel" id="${id}">${body}</section>`;}
+function dueBadge(date) {
+  if (!date) return badge('Offen');
+  const today=dateOffset();
+  if (date===today) return badge('Heute','gold');
+  return date<today ? badge(`Fällig · ${showDate(date)}`,'rose') : badge(showDate(date));
+}
+function dateSpan(day) {return `<time datetime="${h(day)}">${h(showDate(day))}</time>`;}
+function detail(label,value) {return `<div><dt>${h(label)}</dt><dd>${h(value||'–')}</dd></div>`;}
+function detailNote(title,value) {return value?`<div class="detail-note"><b>${h(title)}</b>${h(value)}</div>`:'';}
+function entityLink(label,actionName,id) {return action(label,actionName,{type:'search-result',id});}
+function sectionCard(title,body,control='') {return `<section class="panel table-panel section-gap">${panelHead(title,'',control)}${body}</section>`;}
+function input(label,name,value='',{type='text',required=true,wide=false,max=120,min=0,limit=1000000000,step='0.01',readOnly=false}={}) {
+  const constraints=type==='number'?` min="${min}" max="${limit}" step="${step}"`:` maxlength="${max}"`;
+  return `<label${wide?' class="wide"':''}>${h(label)}<input name="${name}" type="${type}" value="${h(value)}"${required?' required':''}${readOnly?' readonly':''}${constraints}></label>`;
+}
+let fieldLabelSequence=0;
+function selectField(label,name,options,value='',{required=true,wide=false,placeholder='Bitte auswählen',disabled=false}={}) {
+  const labelId=`crm-field-label-${++fieldLabelSequence}`;
+  return `<label${wide?' class="wide"':''}><span id="${labelId}">${h(label)}</span><select aria-labelledby="${labelId}" name="${name}"${required?' required':''}${disabled?' disabled':''}>${placeholder?option('',placeholder,value):''}${options.map(([key,text])=>option(key,text,value)).join('')}</select></label>`;
+}
+function textarea(label,name,value='',required=false,max=1800) {return `<label class="wide">${h(label)}<textarea name="${name}" maxlength="${max}"${required?' required':''}>${h(value)}</textarea></label>`;}
+function formError(message) {
+  const error=modalInner.querySelector('#form-error');
+  if (error) error.textContent=message;
+  else notify(message);
+}
+function showModal(title,body,footer='',wide=false) {
+  modal.classList.toggle('wide-modal',wide);
+  modalInner.innerHTML=`<div class="modal-head"><h2 id="modal-title">${h(title)}</h2><button class="icon-button" type="button" data-action="close" aria-label="Schließen">${ic('close')}</button></div>${body}${footer}`;
+  if (!modal.open) modal.showModal();
+  (modalInner.querySelector('[data-autofocus], .form-grid input:not([type="hidden"]), .form-grid select:not(:disabled)') || modalInner.querySelector('[data-action="close"]')).focus();
+}
+function detailFooter(controls='') {return `<div class="modal-footer">${action('Schließen','close')}${controls}</div>`;}
+function entityForm(title,entity,id,fields,{wide=false,submit='Speichern',description='',extra=''}={}) {
+  showModal(title,`<form id="entity-form" data-entity="${entity}" data-id="${h(id||'')}"><div class="modal-body">${description?`<p class="form-hint">${h(description)}</p>`:''}<div class="form-grid">${fields}</div>${extra}<p class="error" role="alert" id="form-error"></p></div><div class="modal-footer">${action('Abbrechen','close')}<button class="primary" type="submit">${h(submit)}</button></div></form>`,'',wide);
+}
+function roleOptions() {return state.roles.map(item=>[item.id,item.name]);}
+function companyOptions(onlyCustomers=false) {return visible('companies').filter(company=>!onlyCustomers || isCustomer(company.id)).map(company=>[company.id,company.name]);}
+function contactsFor(company) {return visible('contacts').filter(contact=>contact.company===company).map(contact=>[contact.id,nameOf(contact)]);}
+function pipelineOptions() {return state.pipelines.map(pipeline=>[pipeline.id,pipeline.name]);}
+function stageOptions(pipeline) {return [...pipeline.phases.map(phase=>[phase.id,phase.name]),...closedStageIds.map(id=>[id,standardStages[id].name])];}
+function rowsInMonth(type,key,month) {return visible(type).filter(item=>!month || item[key]?.startsWith(month));}
+function monthsFor(records) {return [...new Set(records.map(value=>value.slice(0,7)))].sort().map(key=>[key,formatMonth.format(new Date(`${key}-01T12:00:00`))]);}
+function openDeals() {return visible('deals').filter(isOpen);}
+const dealHeaders=['Verkaufschance','Phase','Zuständig','Abschlussdatum',['Dealwert'],['Gewichtet']];
+function dealRow(deal) {
+  const company=companyFor(deal);
+  return `<tr><td>${linkButton(deal.title,'view-deal',deal.id)}<span class="cell-secondary">${h(company.name)}</span></td><td>${stageBadge(deal)}</td><td>${h(deal.assignee||company.owner)}${deal.assignee?`<span class="cell-secondary">${h(company.owner)}</span>`:''}</td><td>${dateSpan(deal.close)}</td><td class="number">${money(deal.amount)}</td><td class="number">${money(weighted(deal))}</td></tr>`;
+}
+function metricBars(rows) {
+  const max=Math.max(1,...rows.map(([,value])=>value));
+  return `<div class="chart bars-compact">${rows.map(([name,value],index)=>`<div class="bar-row"><span>${h(name)}</span><div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${100*value/max}%;--bar:${['#68a195','#4a9788','#2f897c','#137b6f','#08675c'][index%5]}"></div></div><b>${money(value)}</b></div>`).join('')}</div>`;
+}
+function overview() {
+  const deals=openDeals();
+  const tasks=[...deals].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+  const leads=visible('companies').filter(company=>!isCustomer(company.id));
+  const chartRows=state.pipelines.length>1 ? state.pipelines.map(pipeline=>[pipeline.name,amountOf(deals.filter(deal=>deal.pipeline===pipeline.id))]) : state.pipelines[0].phases.map(phase=>[phase.name,amountOf(deals.filter(deal=>deal.stage===phase.id))]);
+  const taskRows=tasks.map(deal=>`<div class="activity-item"><span class="metric-icon">${ic('clock')}</span><div class="activity-info"><button type="button" data-action="view-deal" data-id="${h(deal.id)}"><b>${h(deal.next)}</b></button><small>${h(companyFor(deal).name)}</small></div>${dueBadge(deal.due)}</div>`).join('');
+  return `${heading('Vertriebsübersicht','Kunden, Verkaufschancen und nächste Schritte für TechSales Solutions.',`<span class="date-tag">${ic('calendar')}${showDate(dateOffset())}</span>${canWrite('activities')&&companyOptions().length?conversationButton():''}`)}
+  <div class="kpis">${kpi('Interessenten',leads.length,'In deiner Rollenansicht','users')}${kpi('Offene Deals',deals.length,'Aktive Verkaufschancen','columns','blue')}${kpi('Offenes Dealvolumen',money(amountOf(deals)),'Summe der offenen Dealwerte','euro','lilac')}${kpi('Gewichtete Prognose',money(forecast(deals)),'Berücksichtigt Phase und Kundenattribute','trend','gold')}</div>
+  <div class="dash-grid"><section class="panel">${panelHead(state.pipelines.length>1?'Dealvolumen je Pipeline':'Pipeline nach Phasen','Summe der offenen Dealwerte',pageLink('Zur Pipeline','pipeline'))}${metricBars(chartRows)}</section><section class="panel">${panelHead('Nächste Schritte','Nach Fälligkeit sortiert')}<div class="activity-list">${taskRows||empty('Keine offenen Vertriebsaufgaben in deiner Ansicht.')}</div></section></div>
+  <section class="panel table-panel">${panelHead('Anstehende Abschlüsse','Nächste erwartete Abschlüsse',pageLink('Zur Prognose','prognose'))}${table(dealHeaders,sortedDeals(deals).slice(0,5).map(dealRow),'Keine offenen Deals.')}</section>`;
+}
+function companyRows() {
+  const {query,interest,status}=filters.interessenten;
+  const companies=visible('companies').filter(company=>(!interest||company.interest===interest)&&(!status||(status==='kunde')===isCustomer(company.id))&&match(query,company.name,company.industry,company.city,company.interest,company.owner,company.assignee));
+  return table(['Firma','Branche','Produktinteresse','Status','Zuständig','Zahlungsstatus',['Offene Deals']],companies.map(company=>{
+    const customer=isCustomer(company.id);
+    const count=visible('deals').filter(deal=>deal.company===company.id&&isOpen(deal)).length;
+    return `<tr><td>${linkButton(company.name,'view-company',company.id)}<span class="cell-secondary">${h(company.city)}</span></td><td>${h(company.industry)}</td><td>${interestBadge(company.interest)}</td><td>${badge(customer?'Kunde':'Interessent',customer?'mint':'')}</td><td>${h(company.owner)}${company.assignee?`<span class="cell-secondary">${h(company.assignee)}</span>`:''}</td><td>${paymentBadge(company.payment)}</td><td class="number">${count}</td></tr>`;
+  }));
+}
+function companiesPage() {
+  return `${heading('Interessenten & Kunden','Im Firmenprofil findest du Kontakte, Verkaufschancen, Käufe und Aktivitäten.',action('Kundendaten als JSON','export-customers')+(canWrite('companies')&&teamsFor().length?action('Firma anlegen','new-company',{icon:'plus',type:'primary'}):''))}<div class="filters">${findFilter('interessenten','Firmen suchen')}${interestFilter('interessenten')}${selectFilter('interessenten','status','Status',[['interessent','Interessent'],['kunde','Kunde']],'Alle Firmen')}</div>${dataPanel('filtered',companyRows())}`;
+}
+function contactRows() {
+  const rows=visible('contacts').filter(contact=>match(filters.kontakte.query,nameOf(contact),contact.email,contact.role,companyFor(contact).name)).map(contact=>`<tr><td>${linkButton(nameOf(contact),'view-contact',contact.id)}</td><td>${h(companyFor(contact).name)}</td><td>${h(contact.role)}</td><td>${h(contact.email)}</td></tr>`);
+  return table(['Name','Firma','Funktion','E-Mail'],rows);
+}
+function contactsPage() {return `${heading('Kontakte','Ansprechpartner und ihre Firmen an einem Ort.',canWrite('contacts')&&companyOptions().length?action('Kontakt anlegen','new-contact',{icon:'plus',type:'primary'}):'')}<div class="filters">${findFilter('kontakte','Kontakte suchen')}</div>${dataPanel('filtered',contactRows())}`;}
+function forecastSelection() {
+  const {month,pipeline}=filters.prognose;
+  return rowsInMonth('deals','close',month).filter(deal=>!pipeline||deal.pipeline===pipeline);
+}
+function periodDealRows() {
+  const scoped=forecastSelection();
+  const deals=sortedDeals(scoped.filter(isOpen));
+  const won=scoped.filter(deal=>deal.stage==='gewonnen');
+  const rows=deals.map(deal=>{
+    const {base,value,adjustments}=probabilityInfo(deal);
+    const change=adjustments.map(([label,delta])=>`${label} ${delta>0?'+':''}${delta}`).join(' · ');
+    return `<tr><td>${linkButton(deal.title,'view-deal',deal.id)}<span class="cell-secondary">${h(companyFor(deal).name)}</span></td><td>${dateSpan(deal.close)}</td><td>${stageBadge(deal)}</td><td class="number">${value} %<span class="cell-secondary" title="${h(change)}">Basis ${base} %${value!==base?` · ${value>base?'+':''}${value-base} Pp.`:''}</span></td><td class="number">${money(deal.amount)}</td><td class="number">${money(weighted(deal))}</td></tr>`;
+  });
+  const footer=`<tfoot class="totals"><tr><td colspan="4">Summe offene Deals</td><td class="number">${money(amountOf(deals))}</td><td class="number">${money(forecast(deals))}</td></tr></tfoot>`;
+  return `<div class="kpis">${kpi('Offene Deals',deals.length,'Im gewählten Zeitraum','columns')}${kpi('Dealvolumen offen',money(amountOf(deals)),'Vor Gewichtung','euro','blue')}${kpi('Gewichtete Prognose',money(forecast(deals)),'Umsatzerwartung aus offenen Deals','trend','lilac')}${kpi('Gewonnenes Volumen',money(amountOf(won)),`${won.length} gewonnene Deals im Zeitraum`,'check','gold')}</div>${sectionCard('Prognose je Verkaufschance',table(['Verkaufschance','Abschlussdatum','Phase',['Wahrscheinlichkeit'],['Dealwert'],['Gewichtet']],rows,'In diesem Zeitraum gibt es keine offenen Deals.',footer))}`;
+}
+function forecastPage() {
+  return `${heading('Umsatzprognose','Die Pipeline-Phase liefert die Basiswahrscheinlichkeit. Zahlungsstatus und Bedarf verändern ihn in Prozentpunkten.',action('Prognose als CSV','export-forecast',{icon:'chart'}))}<div class="filters">${selectFilter('prognose','month','Abschluss im',monthsFor(visible('deals').map(deal=>deal.close)),'Alle Monate')}${selectFilter('prognose','pipeline','Pipeline',pipelineOptions(),'Alle Pipelines')}</div><div id="filtered">${periodDealRows()}</div><p class="source-note">Rechenregel für offene Deals: Dealwert × korrigierte Abschlusswahrscheinlichkeit (1–99 %). Gewonnene Deals werden separat mit 100 %, verlorene mit 0 % geführt. Die Zu- und Abschläge sind fachliche Annahmen der Gruppenarbeit.</p>`;
+}
+function searchResults(query) {
+  if (!query.trim()) return empty('Suche nach einer Firma, einem Kontakt oder einem Deal.');
+  const matches=[
+    ...visible('companies').filter(c=>match(query,c.name,c.interest,c.industry)).map(c=>[c.name,'Firma','view-company',c.id]),
+    ...visible('contacts').filter(c=>match(query,nameOf(c),c.email)).map(c=>[nameOf(c),'Kontakt','view-contact',c.id]),
+    ...visible('deals').filter(d=>match(query,d.title,companyFor(d).name)).map(d=>[d.title,'Deal','view-deal',d.id]),
+  ];
+  return matches.slice(0,20).map(([label,kind,command,id])=>`<button class="search-result" type="button" data-action="${command}" data-id="${h(id)}">${h(label)}<small>${h(kind)}</small></button>`).join('')||empty('Keine Treffer in deiner Rollenansicht.');
+}
+function openSearch() {
+  showModal('CRM durchsuchen',`<div class="modal-body"><input id="global-query" data-autofocus type="search" aria-label="Suchbegriff" placeholder="Name, Deal oder Produktinteresse"><div id="search-results" class="search-results" role="region" aria-label="Suchergebnisse">${searchResults('')}</div></div>`);
+}
+
+
+function purchaseRows(records,options={}) {
+  const rows=[...records].sort((a,b)=>b.date.localeCompare(a.date)).map(item=>`<tr><td>${options.edit&&canWrite('purchases')?linkButton(item.product,'edit-purchase',item.id):h(item.product)}<span class="cell-secondary">${h(item.reference)}</span></td><td>${dateSpan(item.date)}</td><td>${badge(item.status,item.status==='Bezahlt'?'mint':item.status==='Überfällig'?'rose':'gold')}</td><td class="number">${money(item.amount)}</td></tr>`);
+  return table(['Produkt','Kaufdatum','Rechnung',['Kaufwert']],rows,'Keine Käufe dokumentiert.');
+}
+function activityTimeline(records) {
+  if (!records.length) return empty('Noch keine Aktivitäten in der Kundenhistorie.');
+  return `<div class="timeline">${[...records].sort((a,b)=>b.date.localeCompare(a.date)).map(item=>`<article><div class="flex-label">${badge(item.kind,'mint')}<strong>${h(item.title)}</strong></div><p>${h(item.body)}</p><small>${h(showDate(item.date))} · ${h(item.source||'CRM')}</small></article>`).join('')}</div>`;
+}
+function viewCompany(id) {
+  const company=readable('companies',id);
+  if (!company) return notify('Die Firma ist in dieser Rolle nicht sichtbar.');
+  const contacts=visible('contacts').filter(item=>item.company===id);
+  const deals=visible('deals').filter(item=>item.company===id);
+  const purchases=visible('purchases').filter(item=>item.company===id);
+  const activities=visible('activities').filter(item=>item.company===id);
+  const planned=deals.filter(isOpen);
+  const newest=[...purchases].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const profile=`<div class="flex-label">${badge(isCustomer(id)?'Bestandskunde':'Interessent','mint')}${interestBadge(company.interest)}${paymentBadge(company.payment)}</div><dl class="detail-grid section-gap">${detail('Branche',company.industry)}${detail('Standort',company.city)}${detail('Vertriebsteam',company.owner)}${detail('Verantwortliche Person',company.assignee)}${detail('Bedarfsindikator',(demandFlags[company.demand]??demandFlags.normal)[0])}${detail('Datenquelle',company.source)}${detail('CRM-ID',company.id)}</dl>`;
+  const purchasesAndForecast=`<div class="kpis profile-kpis">${kpi('Kaufvolumen',money(amountOf(purchases)),`${purchases.length} dokumentierte Käufe`,'euro')}${kpi('Letzter Kauf',newest?showDate(newest.date):'–',newest?newest.product:'Keine Kaufhistorie','calendar','blue')}${kpi('Offene Prognose',money(forecast(planned)),`${planned.length} offene Deals`,'trend','lilac')}</div>`;
+  const overviewMarkup=`<div class="modal-body">${profile}${purchasesAndForecast}<div class="split"><section class="panel info-card"><h3>Kontakte</h3><div class="detail-links">${contacts.map(item=>entityLink(nameOf(item),'view-contact',item.id)).join('')||'<p class="sub">Keine Kontakte erfasst.</p>'}</div></section><section class="panel info-card"><h3>Verkaufschancen</h3><div class="detail-links">${deals.map(item=>entityLink(`${item.title} · ${phaseFor(item)?.name ?? ''}`,'view-deal',item.id)).join('')||'<p class="sub">Keine Verkaufschancen erfasst.</p>'}</div></section></div>${sectionCard('Kaufhistorie',purchaseRows(purchases,{edit:true}),canWrite('purchases')?action('Kauf erfassen','new-purchase',{id,icon:'plus'}):'')}${sectionCard('Aktivitäten',activityTimeline(activities),canWrite('activities')?`<div class="actions wrap-actions">${conversationButton('company-ai-conversation',id)}${action('Aktivität erfassen','new-activity',{id,icon:'plus'})}</div>`:'')}</div>`;
+  showModal(company.name,overviewMarkup,detailFooter(canWrite('companies')?action('Firma bearbeiten','edit-company',{id,type:'primary'}):''),true);
+}
+function viewContact(id) {
+  const contact=readable('contacts',id);
+  if (!contact) return notify('Der Kontakt ist in dieser Rolle nicht sichtbar.');
+  const company=companyFor(contact);
+  showModal(nameOf(contact),`<div class="modal-body"><dl class="detail-grid">${detail('Funktion',contact.role)}${detail('E-Mail',contact.email)}${detail('Produktinteresse',company.interest)}${detail('Zuständig',company.owner)}</dl><div class="detail-links">${entityLink(company.name,'view-company',company.id)}</div></div>`,detailFooter(canWrite('contacts')?action('Kontakt bearbeiten','edit-contact',{id,type:'primary'}):''));
+}
+function viewDeal(id) {
+  const deal=readable('deals',id);
+  if (!deal) return notify('Der Deal ist in dieser Rolle nicht sichtbar.');
+  const company=companyFor(deal);
+  const {base,value,adjustments}=probabilityInfo(deal);
+  const calculation=`Basis ${base} %${adjustments.map(([label,delta])=>` · ${label} ${delta>0?'+':''}${delta} Prozentpunkte`).join('')} · Ergebnis ${value} %`;
+  const offer=visible('offers').find(item=>item.deal===id);
+  const appointments=visible('appointments').filter(item=>item.deal===id);
+  const activities=visible('activities').filter(item=>item.deal===id);
+  const tools=`<div class="actions wrap-actions section-gap">${offer?action('Angebot ansehen','view-offer',{id:offer.id,icon:'clipboard'}):canWrite('offers')?action('Angebot erstellen','new-offer',{id,icon:'clipboard'}):''}${canWrite('appointments')?action('Termine anbieten','new-appointment',{id,icon:'calendar'}):''}${canWrite('activities')?conversationButton('deal-ai-conversation',id)+action('Verhandlung oder Aktivität erfassen','deal-activity',{id}):''}</div>`;
+  const apptLinks=appointments.map(item=>entityLink(item.selected?`${item.title} · ${showSlot(item.selected)}`:`${item.title} · Terminwahl offen`,'view-appointment',item.id)).join('');
+  const body=`<div class="modal-body"><dl class="detail-grid">${detail('Firma',company.name)}${detail('Kontakt',nameOf(readable('contacts',deal.contact)))}${detail('Pipeline und Phase',`${pipelineFor(deal)?.name} · ${phaseFor(deal)?.name}`)}${detail('Zuständig',deal.assignee||company.assignee||company.owner)}${detail('Dealwert',money(deal.amount))}${detail('Gewichteter Betrag',`${money(weighted(deal))} (${value} %)`)}${detail(isOpen(deal)?'Erwarteter Abschluss':'Abschlussdatum',showDate(deal.close))}${detail('Wiedervorlage',showDate(deal.due))}</dl>${detailNote('Prognoseberechnung',calculation)}${detailNote('Nächster Schritt',deal.next)}${detailNote('Bedarf und Entscheidungsstand',deal.notes)}${tools}${apptLinks?`<div class="detail-links">${apptLinks}</div>`:''}${sectionCard('Aktivitäten zum Deal',activityTimeline(activities))}<div class="detail-links">${entityLink(`Firmenprofil · ${company.name}`,'view-company',company.id)}</div></div>`;
+  showModal(deal.title,body,detailFooter(canWrite('deals')?action('Deal bearbeiten','edit-deal',{id,type:'primary'}):''),true);
+}
+function editCompany(id) {
+  if (!canWrite('companies')||(!id&&!teamsFor().length)) return;
+  const company=id?readable('companies',id):{};
+  if (!company) return;
+  entityForm(id?'Firma bearbeiten':'Firma anlegen','companies',id,
+    input('Firmenname','name',company.name,{wide:true})+input('Branche','industry',company.industry)+input('Standort','city',company.city)
+    +selectField('Produktinteresse','interest',choices(interests),company.interest)
+    +selectField('Zuständig','owner',choices([...new Set(teamsFor())]),company.owner)
+    +input('Verantwortliche Person im Vertrieb','assignee',company.assignee,{required:false,max:90})
+    +selectField('Zahlungsverhalten','payment',choicesFrom(paymentFlags),company.payment??'unbekannt',{placeholder:''})
+    +selectField('Bedarfsindikator','demand',choicesFrom(demandFlags),company.demand??'normal',{placeholder:''}),
+    {description:'Zahlungsverhalten und Bedarf fließen als nachvollziehbare Auf- oder Abschläge in offene Deals ein.'});
+}
+function editContact(id) {
+  if (!canWrite('contacts')) return;
+  const contact=id?readable('contacts',id):{};
+  if (!contact) return;
+  const locked=Boolean(id&&state.deals.some(deal=>deal.contact===id));
+  entityForm(id?'Kontakt bearbeiten':'Kontakt anlegen','contacts',id,
+    input('Vorname','first',contact.first)+input('Nachname','last',contact.last)
+    +selectField('Firma','company',companyOptions(),contact.company,{disabled:locked})+input('Funktion','role',contact.role)
+    +input('E-Mail','email',contact.email,{type:'email',wide:true}),{description:locked?'Dieser Kontakt ist mit einem Deal verknüpft. Die Firmenzuordnung bleibt erhalten.':''});
+}
+function editDeal(id) {
+  if (!canWrite('deals')||!companyOptions().length) return notify('Lege zuerst eine Firma für die Verkaufschance an.');
+  const deal=id?readable('deals',id):{};
+  if (!deal) return;
+  const selectedPipeline=currentPage()==='pipeline'?filters.pipeline.pipeline:defaultPipeline;
+  const pipeline=(id?pipelineFor(deal):rowBy('pipelines',selectedPipeline))??state.pipelines[0];
+  const stage=deal.stage??pipeline.phases[0].id;
+  const open=isOpen({stage});
+  entityForm(id?'Deal bearbeiten':'Deal anlegen','deals',id,
+    input('Dealname','title',deal.title,{wide:true})
+    +selectField('Firma','company',companyOptions(),deal.company,{disabled:Boolean(id)})
+    +selectField('Ansprechpartner','contact',contactsFor(deal.company),deal.contact,{required:false,placeholder:'Kein Kontakt ausgewählt'})
+    +selectField('Pipeline','pipeline',pipelineOptions(),pipeline.id,{placeholder:''})
+    +selectField('Pipeline-Phase','stage',stageOptions(pipeline),stage,{placeholder:''})
+    +input('Deal-Verantwortliche Person','assignee',deal.assignee,{required:false,max:90})
+    +input('Dealwert in EUR','amount',deal.amount,{type:'number'})
+    +input('Abschlussdatum','close',deal.close??dateOffset(30),{type:'date'})
+    +input('Wiedervorlage','due',deal.due??dateOffset(7),{type:'date',required:open})
+    +input('Nächster Schritt','next',deal.next,{wide:true,max:200,required:open})
+    +textarea('Bedarf und Entscheidungsstand','notes',deal.notes),{wide:true});
+}
+function updateDealFields(form,field) {
+  if (field.name==='company') form.elements.contact.innerHTML=option('','Kein Kontakt ausgewählt','')+contactsFor(field.value).map(([id,name])=>option(id,name,'')).join('');
+  if (field.name==='pipeline') {
+    const pipeline=rowBy('pipelines',field.value);
+    const selected=closedStageIds.includes(form.elements.stage.value)?form.elements.stage.value:pipeline.phases[0].id;
+    form.elements.stage.innerHTML=stageOptions(pipeline).map(([id,name])=>option(id,name,selected)).join('');
+  }
+  if (field.name==='stage'||field.name==='pipeline') {
+    const open=isOpen({stage:form.elements.stage.value});
+    form.elements.due.required=open;
+    form.elements.next.required=open;
+    const original=rowBy('deals',form.dataset.id);
+    if (!open&&(!original||isOpen(original))) form.elements.close.value=dateOffset();
+  }
+}
+function editPurchase(id,companyId) {
+  if (!canWrite('purchases')) return;
+  const item=id?readable('purchases',id):{company:companyId};
+  if (!item||!readable('companies',item.company)) return;
+  entityForm(id?'Kauf bearbeiten':'Kauf erfassen','purchases',id,
+    selectField('Firma','company',companyOptions(),item.company,{disabled:Boolean(id),wide:true})
+    +input('Produkt oder Leistung','product',item.product,{wide:true})+input('Kaufdatum','date',item.date??dateOffset(),{type:'date'})
+    +input('Kaufwert in EUR','amount',item.amount,{type:'number'})+input('Bestellnummer','reference',item.reference,{max:80})
+    +selectField('Rechnungsstatus','status',choices(['Offen','Bezahlt','Überfällig']),item.status??'Offen',{placeholder:''}));
+}
+function addActivity(companyId,dealId='') {
+  if (!canWrite('activities')||!readable('companies',companyId)) return;
+  entityForm('Aktivität erfassen','activities','',
+    `<input type="hidden" name="company" value="${h(companyId)}"><input type="hidden" name="deal" value="${h(dealId)}">`
+    +selectField('Aktivitätstyp','kind',choices(activityTypes),dealId?'Verhandlung':'Notiz',{placeholder:''})
+    +input('Datum','date',dateOffset(),{type:'date'})+input('Betreff','title','',{wide:true})+textarea('Inhalt oder Ergebnis','body','',true));
+}
+function recordActivity(data,{company,deal='',kind,title,body,date=dateOffset(),source='CRM'}) {
+  data.activities.push({id:newId(),company,deal,kind,title,body,date,source,role:role().id});
+}
+function editRetention(id) {
+  if (!canWrite('retention')) return;
+  const item=id?readable('retention',id):{};
+  if (!item) return;
+  entityForm(id?'Maßnahme bearbeiten':'Maßnahme anlegen','retention',id,
+    input('Maßnahme','title',item.title,{wide:true})+selectField('Kunde','company',companyOptions(true),item.company)
+    +input('Zuständig','owner',item.owner??'Customer Success')+input('Fällig am','due',item.due??dateOffset(5),{type:'date'})
+    +selectField('Status','status',[['offen','Offen'],['erledigt','Erledigt']],item.done?'erledigt':'offen',{placeholder:''}));
+}
+const acquisitionStatus={geplant:'Geplant','in-arbeit':'In Arbeit',erledigt:'Erledigt'};
+function editAcquisition(id) {
+  if (!canWrite('acquisition')||!teamsFor().length) return;
+  const item=id?readable('acquisition',id):{};
+  if (!item) return;
+  entityForm(id?'Akquisemaßnahme bearbeiten':'Akquisemaßnahme anlegen','acquisition',id,
+    input('Maßnahme','title',item.title,{wide:true})+selectField('Firma','company',companyOptions(),item.company,{required:false,placeholder:'Übergreifende Maßnahme'})
+    +selectField('Kanal','channel',choices(acquisitionChannels),item.channel)
+    +selectField('Produktinteresse','interest',choices(interests),item.interest)
+    +selectField('Zuständig','owner',choices([...new Set(teamsFor())]),item.owner)
+    +input('Fällig am','due',item.due??dateOffset(7),{type:'date'})
+    +selectField('Status','status',choicesFrom(acquisitionStatus),item.status??'geplant',{placeholder:''})
+    +textarea('Ergebnis und nächste Schritte','result',item.result));
+}
+function acquisitionPage() {
+  const measures=visible('acquisition');
+  const done=measures.filter(item=>item.status==='erledigt');
+  const rows=[...measures].sort((a,b)=>a.due.localeCompare(b.due)).map(item=>`<tr><td>${canWrite('acquisition')?linkButton(item.title,'edit-acquisition',item.id):h(item.title)}<span class="cell-secondary">${h(companyFor(item)?.name??'Übergreifend')}</span></td><td>${h(item.channel)}</td><td>${interestBadge(item.interest)}</td><td>${h(item.owner)}</td><td>${dateSpan(item.due)}</td><td>${badge(acquisitionStatus[item.status],item.status==='erledigt'?'mint':'gold')}</td><td class="wrap">${h(item.result||'–')}</td></tr>`);
+  return `${heading('Kundengewinnung','Akquisemaßnahmen nach Kanal, Produktinteresse und Ergebnis verfolgen.',canWrite('acquisition')&&teamsFor().length?action('Maßnahme anlegen','new-acquisition',{icon:'plus',type:'primary'}):'')}<div class="kpis three-kpis">${kpi('Geplant',measures.filter(item=>item.status==='geplant').length,'Mit Verantwortlichem und Termin','calendar')}${kpi('In Arbeit',measures.filter(item=>item.status==='in-arbeit').length,'Aktive Kundengewinnung','trend','blue')}${kpi('Erledigt',done.length,'Maßnahmen mit Ergebnis','check','lilac')}</div>${sectionCard('Maßnahmen',table(['Maßnahme','Kanal','Interesse','Zuständig','Fällig','Status','Ergebnis'],rows,'Noch keine Akquisemaßnahmen.'))}`;
+}
+function retentionPage() {
+  const canAdd=canWrite('retention')&&companyOptions(true).length;
+  const actions=visible('retention').sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due)).map(item=>`<tr><td>${canWrite('retention')?linkButton(item.title,'edit-retention',item.id):h(item.title)}</td><td>${h(companyFor(item).name)}</td><td>${h(item.owner)}</td><td>${dateSpan(item.due)}</td><td>${badge(item.done?'Erledigt':'Offen',item.done?'mint':'gold')}</td></tr>`);
+  return `${heading('Kundenbindung','Betreuung, Schulungen und Vertragsverlängerungen für Bestandskunden planen.',canAdd?action('Maßnahme anlegen','new-retention',{icon:'plus',type:'primary'}):'')}
+  <div class="cards">${retentionIdeas.map(([title,when,owner,text,kpiName])=>`<article class="panel info-card"><div class="flex-label">${badge(when,'mint')}</div><h2 class="section-gap">${h(title)}</h2><p>${h(text)}</p><p class="sub">${h(owner)} · KPI: ${h(kpiName)}</p></article>`).join('')}</div>
+  ${sectionCard('Maßnahmenliste',table(['Maßnahme','Kunde','Zuständig','Fällig am','Status'],actions,'Noch keine Maßnahmen in deiner Rollenansicht.'))}<section class="panel panel-pad section-gap"><h2>Nach Produktinteresse</h2><div class="checklist">${productActions.map(text=>`<div>${h(text)}</div>`).join('')}</div></section>`;
+}
+function salesValidation(entity,item,original) {
+  const required={companies:['name','industry','city','interest','owner','payment','demand'],contacts:['first','last','company','role','email'],deals:['title','company','pipeline','stage','close'],purchases:['company','product','date','reference','status'],activities:['company','kind','date','title','body'],acquisition:['title','channel','interest','owner','due','status'],retention:['title','company','owner','due','status']}[entity];
+  if (required.some(key=>!item[key])) return 'Bitte fülle alle Pflichtfelder aus.';
+  if (item.company&&!readable('companies',item.company)) return 'Die Firma liegt außerhalb des Datenzugriffs dieser Rolle.';
+  if (['companies','acquisition'].includes(entity)&&!teamsFor().includes(item.owner)) return 'Wähle ein zuständiges Team aus deiner Rollenansicht.';
+  if (entity==='companies'&&state.companies.some(company=>company.id!==original?.id&&folded(company.name)===folded(item.name))) return 'Diese Firma ist bereits erfasst.';
+  if (entity==='contacts'&&state.contacts.some(contact=>contact.id!==original?.id&&folded(contact.email)===folded(item.email))) return 'Diese E-Mail-Adresse ist bereits einem Kontakt zugeordnet.';
+  if (['deals','purchases'].includes(entity)&&(item.amount===''||!Number.isFinite(Number(item.amount))||Number(item.amount)<0)) return 'Gib einen gültigen Betrag ein.';
+  if (entity==='deals') {
+    if (!phaseFor(item)||!pipelineFor(item)) return 'Die Phase passt nicht zur Pipeline.';
+    if (item.contact&&readable('contacts',item.contact)?.company!==item.company) return 'Wähle einen Ansprechpartner der Firma.';
+    if (isOpen(item)&&(!item.next||!validDate(item.due))) return 'Offene Deals brauchen einen nächsten Schritt und eine Wiedervorlage.';
+  }
+  if (entity==='purchases'&&state.purchases.some(purchase=>purchase.id!==original?.id&&purchase.company===item.company&&folded(purchase.reference)===folded(item.reference))) return 'Diese Bestellnummer ist für die Firma schon vorhanden.';
+  if (entity==='activities'&&item.deal&&readable('deals',item.deal)?.company!==item.company) return 'Aktivität und Deal gehören zu verschiedenen Firmen.';
+  if (entity==='retention'&&!isCustomer(item.company)) return 'Wähle einen Bestandskunden.';
+  if (entity==='acquisition'&&item.status==='erledigt'&&!item.result) return 'Halte bei erledigten Maßnahmen das Ergebnis fest.';
+  return '';
+}
+function saveSalesForm(form) {
+  const {entity,id}=form.dataset;
+  if (!canWrite(entity)) return formError('In dieser Rolle ist die Änderung nicht möglich.');
+  const original=id?readable(entity,id):null;
+  if (id&&!original) return formError('Der Datensatz ist in dieser Rolle nicht verfügbar.');
+  const item={id:id||newId(),...formValues(form)};
+  if (original?.company&&!item.company) item.company=original.company;
+  const error=salesValidation(entity,item,original);
+  if (error) return formError(error);
+  if (entity==='companies') item.source=original?.source??'CRM';
+  if (['deals','purchases'].includes(entity)) item.amount=cents(item.amount)/100;
+  if (entity==='retention') {item.done=item.status==='erledigt';delete item.status;}
+  if (entity==='activities') Object.assign(item,{source:'CRM',role:role().id});
+  const labels={companies:'Firma',contacts:'Kontakt',deals:'Deal',purchases:'Kauf',activities:'Aktivität',acquisition:'Akquisemaßnahme',retention:'Kundenbindungsmaßnahme'};
+  const phaseDetail=entity==='deals'&&original&&(original.stage!==item.stage||original.pipeline!==item.pipeline)?` · Phase: ${phaseFor(original).name} → ${phaseFor(item).name}`:'';
+  const summary=`${labels[entity]} ${id?'bearbeitet':'erfasst'}${phaseDetail}`;
+  if (commit(entity==='activities'?'Kundenaktivität':'CRM',summary,data=>updateRecord(data,entity,item),item.id)) {
+    const won=entity==='deals'&&item.stage==='gewonnen'&&original?.stage!=='gewonnen';
+    saved(won?'Deal gewonnen. Die Firma ist jetzt als Kunde verfügbar.':'Änderungen gespeichert.');
+    if (entity==='purchases'||entity==='activities') {
+      if (item.deal) viewDeal(item.deal); else viewCompany(item.company);
+    }
+  }
+}
+
+
+function canConfigurePipelines() {return isAdmin()||role().id==='sales-lead';}
+function pipelinePage() {
+  const controls=canConfigurePipelines()?action('Pipeline erstellen','new-pipeline',{icon:'plus',type:'primary'}):'';
+  return `${heading('Vertriebspipeline','Phasen, Vertriebsplan, Angebote und Termine pro Verkaufschance pflegen.',controls)}<div class="filters">${selectFilter('pipeline','pipeline','Pipeline',pipelineOptions())}${findFilter('pipeline','Deals suchen')}${interestFilter('pipeline')}</div><div id="filtered">${boardRows()}</div>`;
+}
+function boardRows() {
+  const {query,interest,pipeline:id}=filters.pipeline;
+  const pipeline=rowBy('pipelines',id)??state.pipelines[0];
+  const deals=visible('deals').filter(deal=>deal.pipeline===pipeline.id&&(!interest||companyFor(deal).interest===interest)&&match(query,deal.title,companyFor(deal).name,deal.next));
+  const columns=pipeline.phases.map((phase,index)=>{
+    const current=sortedDeals(deals.filter(deal=>deal.stage===phase.id));
+    const cards=current.map(deal=>`<button class="deal-card" type="button" data-action="view-deal" data-id="${h(deal.id)}"><strong>${h(deal.title)}</strong><span>${h(companyFor(deal).name)}</span><b>${money(deal.amount)}</b></button>`).join('');
+    return `<section class="board-col"><div class="board-header" style="--stage:${['#68a195','#4a9788','#2f897c','#137b6f','#08675c'][index%5]}"><h2>${h(phase.name)}</h2><p>${current.length} Deals · Basis ${phase.chance} %</p></div>${cards||'<p class="board-empty">Keine Deals</p>'}</section>`;
+  }).join('');
+  const plan=`<details class="panel inline-details"><summary>Vertriebsplan und Phasenkriterien</summary><div class="panel-pad"><p>${h(pipeline.plan)}</p><ul>${pipeline.phases.map(phase=>`<li><strong>${h(phase.name)}.</strong> ${h(phase.criterion)}</li>`).join('')}</ul>${canConfigurePipelines()?action('Pipeline bearbeiten','edit-pipeline',{id:pipeline.id}):''}</div></details>`;
+  return `${plan}<div class="board pipeline-board" style="--phase-count:${pipeline.phases.length}" tabindex="0" role="region" aria-label="Offene Pipeline-Phasen">${columns}</div>${sectionCard('Abgeschlossene Deals',table(dealHeaders,sortedDeals(deals.filter(deal=>!isOpen(deal))).map(dealRow),'In dieser Auswahl gibt es keine abgeschlossenen Deals.'))}`;
+}
+function blueprintFields(phase,pipelineId) {
+  const inUse=state.deals.some(deal=>deal.pipeline===pipelineId&&deal.stage===phase.id);
+  return `<div class="phase-fields" data-phase-id="${h(phase.id||'')}"><div class="form-grid">${input('Phase','phase-name',phase.name)}${input('Basis in %','phase-chance',phase.chance,{type:'number',min:1,limit:99,step:'1'})}${input('Kriterium für diese Phase','phase-criterion',phase.criterion,{wide:true,max:250})}</div><div class="actions wrap-actions">${action('Nach oben','move-phase')}${action('Phase entfernen','remove-phase',{disabled:inUse})}${inUse?'<small class="sub">In bestehenden Deals verwendet</small>':''}</div></div>`;
+}
+function editPipeline(id) {
+  if (!canConfigurePipelines()) return;
+  const base=rowBy('pipelines',id||defaultPipeline);
+  if (!base) return;
+  entityForm(id?'Pipeline bearbeiten':'Pipeline aus Blueprint erstellen','pipelines',id,
+    input('Pipeline-Name','name',id?base.name:'',{wide:true})+textarea('Vertriebsplan','plan',base.plan,true),
+    {wide:true,description:'Die Vorlage startet mit fünf offenen Phasen. Benenne sie um, passe die Kriterien an oder füge Phasen hinzu. Gewonnen und Verloren bleiben als Abschlussphasen verfügbar.',extra:`<div id="phase-fields">${base.phases.map(phase=>blueprintFields(phase,id)).join('')}</div>${action('Phase hinzufügen','add-phase',{icon:'plus'})}`});
+}
+function changeBlueprint(actionName,button) {
+  const container=modalInner.querySelector('#phase-fields');
+  if (actionName==='add-phase') {
+    if (container.children.length>=12) return formError('In dieser Ansicht sind bis zu zwölf offene Phasen möglich.');
+    container.insertAdjacentHTML('beforeend',blueprintFields({}));
+    container.lastElementChild.querySelector('input').focus();
+  } else {
+    const phase=button.closest('.phase-fields');
+    if (actionName==='move-phase'&&phase.previousElementSibling) container.insertBefore(phase,phase.previousElementSibling);
+    if (actionName==='remove-phase'&&container.children.length>1) phase.remove();
+  }
+}
+function saveBlueprint(form) {
+  if (!canConfigurePipelines()) return;
+  const id=form.dataset.id||newId();
+  const {name,plan}=formValues(form);
+  const phases=[...form.querySelectorAll('.phase-fields')].map(row=>({
+    id:row.dataset.phaseId||newId(),name:row.querySelector('[name="phase-name"]').value.trim(),
+    chance:Number(row.querySelector('[name="phase-chance"]').value),criterion:row.querySelector('[name="phase-criterion"]').value.trim(),
+  }));
+  if (!name||!plan||!phases.length||phases.some(phase=>!phase.name||!phase.criterion||phase.chance<1||phase.chance>99)) return formError('Name, Vertriebsplan und alle Phasenkriterien müssen vollständig sein.');
+  if (state.pipelines.some(item=>item.id!==id&&folded(item.name)===folded(name))) return formError('Es gibt bereits eine Pipeline mit diesem Namen.');
+  if (new Set(phases.map(phase=>folded(phase.name))).size!==phases.length||phases.some(phase=>['gewonnen','verloren'].includes(folded(phase.name)))) return formError('Vergib eindeutige Namen für die offenen Phasen.');
+  if (state.deals.some(deal=>deal.pipeline===id&&isOpen(deal)&&!phases.some(phase=>phase.id===deal.stage))) return formError('Verschiebe zuerst die Deals aus einer entfernten Phase.');
+  if (commit('CRM',form.dataset.id?'Vertriebspipeline bearbeitet':'Vertriebspipeline aus Blueprint erstellt',data=>updateRecord(data,'pipelines',{id,name,plan,phases}),id)) {
+    filters.pipeline.pipeline=id;
+    saved(`Pipeline „${name}“ gespeichert.`);
+  }
+}
+function editOffer(dealId,id='') {
+  if (!canWrite('offers')) return;
+  const deal=readable('deals',dealId);
+  const offer=id?readable('offers',id):{};
+  if (!deal||!offer||offer.sentAt) return;
+  if (!id&&state.offers.some(item=>item.deal===deal.id)) return;
+  entityForm(id?'Angebot überarbeiten':'Angebot erstellen','offers',id,
+    `<input type="hidden" name="deal" value="${h(deal.id)}">`
+    +input('Angebotstitel','title',offer.title??deal.title,{wide:true})
+    +input('Angebotswert in EUR','amount',offer.amount??deal.amount,{type:'number'})
+    +input('Gültig bis','expiry',offer.expiry??dateOffset(21),{type:'date'})
+    +textarea('Leistungsumfang und Konditionen','terms',offer.terms,true));
+}
+function saveOffer(form) {
+  if (!canWrite('offers')) return;
+  const original=form.dataset.id?readable('offers',form.dataset.id):null;
+  if (form.dataset.id&&(!original||original.sentAt)) return formError('Dieses Angebot kann nicht mehr geändert werden.');
+  const values=formValues(form);
+  const deal=readable('deals',values.deal);
+  if (!deal||!values.title||!values.terms||!validDate(values.expiry)||values.expiry<dateOffset()||values.amount==='') return formError('Prüfe Firma, Leistungsumfang, Preis und Gültigkeit.');
+  if (!original&&state.offers.some(item=>item.deal===deal.id)) return formError('Zu diesem Deal gibt es bereits ein Angebot.');
+  const id=original?.id??newId();
+  const item={id,...values,amount:cents(values.amount)/100,reference:original?.reference??`TS-${id.slice(0,8).toUpperCase()}`,issued:original?.issued??dateOffset(),sentAt:''};
+  if (commit('CRM',original?'Angebotsentwurf geändert':'Angebotsentwurf erstellt',data=>updateRecord(data,'offers',item),id)) {saved('Angebotsentwurf gespeichert.');viewOffer(id);}
+}
+function offerText(item,deal) {
+  return `TechSales Solutions GmbH\nAngebot ${item.reference}\n\nFür ${companyFor(deal).name}\n${item.title}\n\nLeistungsumfang und Konditionen\n${item.terms}\n\nAngebotswert: ${money(item.amount)}\nDatum: ${showDate(item.issued)}\nGültig bis: ${showDate(item.expiry)}`;
+}
+function viewOffer(id) {
+  const item=readable('offers',id);
+  if (!item) return;
+  const deal=readable('deals',item.deal);
+  const email=readable('contacts',deal.contact)?.email;
+  const mailto=`mailto:${email?encodeURIComponent(email).replaceAll('%40','@'):''}?subject=${encodeURIComponent(`Angebot ${item.reference} · ${item.title}`)}&body=${encodeURIComponent(offerText(item,deal))}`;
+  const draftControls=canWrite('offers')&&!item.sentAt?`<a class="secondary" href="${h(mailto)}">E-Mail-Entwurf öffnen</a>${action('Versand protokollieren','confirm-offer-send',{id,type:'primary'})}`:'';
+  showModal(`Angebot ${item.reference}`,`<div class="modal-body"><div class="flex-label">${badge(item.sentAt?'Versendet':'Entwurf',item.sentAt?'mint':'gold')}</div><div class="document-preview">${h(offerText(item,deal))}</div>${!item.sentAt?'<p class="sub">Der Entwurf öffnet sich in deinem E-Mail-Programm. Nach dem Versand kannst du ihn hier im CRM protokollieren.</p>':''}</div>`,detailFooter(`${action('Angebot herunterladen','download-offer',{id})}${canWrite('offers')&&!item.sentAt?action('Entwurf ändern','edit-offer',{id}):''}${draftControls}`),true);
+}
+function confirmOfferSend(id) {
+  const item=readable('offers',id);
+  if (!item||item.sentAt||!canWrite('offers')) return;
+  if (item.expiry<dateOffset()) return notify('Gültigkeit abgelaufen. Passe zuerst das Datum an.');
+  showModal('Angebotsversand protokollieren',`<div class="modal-body"><p>Bestätige, dass Angebot ${h(item.reference)} bereits versendet wurde.</p></div>`,detailFooter(action('Als versendet erfassen','record-offer-send',{id,type:'primary'})));
+}
+function recordOfferSend(id) {
+  const item=readable('offers',id);
+  if (!item||item.sentAt||item.expiry<dateOffset()||!canWrite('offers')) return;
+  const deal=readable('deals',item.deal);
+  if (commit('Kundenaktivität','Angebotsversand dokumentiert',data=>{
+    rowBy('offers',id,data).sentAt=dateOffset();
+    recordActivity(data,{company:deal.company,deal:deal.id,kind:'Angebot',title:`Angebot ${item.reference} versendet`,body:`Angebotswert ${money(item.amount)}. Gültig bis ${showDate(item.expiry)}.`});
+    const current=rowBy('deals',deal.id,data);
+    const phases=pipelineFor(current,data).phases;
+    const target=phases.findIndex(phase=>phase.id==='angebot');
+    const position=phases.findIndex(phase=>phase.id===current.stage);
+    if (current.pipeline===defaultPipeline&&position>=0&&position<target) current.stage='angebot';
+  },id)) {saved('Der Angebotsversand wurde dokumentiert.');viewOffer(id);}
+}
+function downloadOffer(id) {
+  const item=readable('offers',id);
+  if (item) downloadFile(`TechSales-Angebot-${item.reference}.txt`,offerText(item,readable('deals',item.deal)));
+}
+function editAppointment(dealId) {
+  if (!canWrite('appointments')) return;
+  const deal=readable('deals',dealId);
+  if (!deal) return;
+  entityForm('Terminfenster anbieten','appointments','',
+    `<input type="hidden" name="deal" value="${h(deal.id)}">`+input('Titel','title',`Termin zu ${deal.title}`,{wide:true,max:135})
+    +input('Terminfenster 1','first',`${dateOffset(3)}T10:00`,{type:'datetime-local'})
+    +input('Terminfenster 2','second',`${dateOffset(5)}T14:00`,{type:'datetime-local'})
+    +input('Weiterer Termin (optional)','third','',{type:'datetime-local',required:false})
+    +input('Dauer in Minuten','minutes',30,{type:'number',min:15,limit:240,step:'5'}),
+    {description:'Zeitangaben werden in der Zeitzone deines Geräts erfasst. Teile anschließend die HTML-Datei zur Terminwahl mit dem Kunden.'});
+}
+function saveAppointment(form) {
+  if (!canWrite('appointments')) return;
+  const values=formValues(form);
+  const deal=readable('deals',values.deal);
+  if (!deal||!values.title) return formError('Deal und Titel müssen angegeben sein.');
+  const dates=[values.first,values.second,values.third].filter(Boolean).map(value=>new Date(value));
+  if (dates.length<2||dates.some(date=>!Number.isFinite(date.valueOf())||date.valueOf()<=Date.now())) return formError('Biete mindestens zwei zukünftige Termine an.');
+  const slots=[...new Set(dates.map(date=>date.toISOString()))].sort();
+  if (slots.length!==dates.length) return formError('Wähle unterschiedliche Terminfenster.');
+  const id=newId();
+  const item={id,deal:deal.id,title:values.title,slots,minutes:Number(values.minutes),selected:'',guest:''};
+  if (commit('CRM','Terminfenster für Kunden erstellt',data=>data.appointments.push(item),id)) {saved('Terminfenster gespeichert.');viewAppointment(id);}
+}
+function viewAppointment(id) {
+  const item=readable('appointments',id);
+  if (!item) return;
+  const deal=readable('deals',item.deal);
+  const body=item.selected?`<dl class="detail-grid">${detail('Gebuchter Termin',showSlot(item.selected))}${detail('Rückmeldung von',item.guest)}</dl>`:`<ul class="slot-list">${item.slots.map(slot=>`<li>${h(showSlot(slot))} Uhr</li>`).join('')}</ul><p class="sub">Der Kunde öffnet die Datei zur Terminwahl und gibt seine Terminantwort als JSON zurück. Nach dem Import lässt sich der Termin als Kalendereintrag herunterladen.</p>`;
+  const controls=item.selected?action('Kalenderdatei herunterladen','download-calendar',{id,icon:'calendar'}):canWrite('appointments')?`${action('Terminauswahl öffnen','preview-booking',{id})}${action('Terminwahl-Datei herunterladen','download-booking',{id})}${action('Terminantwort importieren','booking-import',{id,type:'primary'})}`:'';
+  showModal(item.title,`<div class="modal-body">${detailNote('Firma',companyFor(deal).name)}${body}<p class="sub section-gap">Dauer: ${item.minutes} Minuten · Anzeige: Europe/Berlin</p></div>`,detailFooter(controls),true);
+}
+function bookingFields(item) {
+  return `<fieldset class="booking-fields"><legend>Termin auswählen (Europe/Berlin)</legend>${item.slots.map((slot,index)=>`<label class="choice-row"><input type="radio" name="slot" value="${h(slot)}"${index===0?' required':''}>${h(showSlot(slot))} Uhr</label>`).join('')}</fieldset>${input('Dein Name','guest','',{wide:true,max:80})}`;
+}
+function previewBooking(id) {
+  const item=readable('appointments',id);
+  if (item&&!item.selected) entityForm(`Terminwahl · ${item.title}`,'booking-preview',id,bookingFields(item),{submit:'Terminantwort herunterladen',description:`Kundensicht · ${item.minutes} Minuten. Sende die erzeugte Antwortdatei an deinen TechSales-Ansprechpartner.`});
+}
+function bookingDownload(item,slot,guest) {
+  const answer={schema:'techsales-terminantwort-1',appointment:item.id,slot,guest};
+  downloadFile('TechSales-Terminantwort.json',JSON.stringify(answer,null,2),'application/json;charset=utf-8');
+}
+function previewBookingSubmit(form) {
+  const item=readable('appointments',form.dataset.id);
+  const {slot,guest}=formValues(form);
+  if (!item||item.selected||!item.slots.includes(slot)||Date.parse(slot)<=Date.now()||!guest) return formError('Bitte wähle einen noch verfügbaren Termin und gib deinen Namen ein.');
+  bookingDownload(item,slot,guest);
+  notify('Terminantwort heruntergeladen.');
+}
+function bookingDocument(item) {
+  const metadata=JSON.stringify({id:item.id}).replaceAll('<','\\u003c');
+  return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Terminwahl · TechSales</title><style>
+  :root{font:16px/1.5 system-ui;color:#172634;background:#f4f7f8}main{max-width:620px;margin:6vh auto;padding:24px;background:white;border-radius:12px;border:1px solid #dfe7eb}p{color:#405866}h1{line-height:1.16}label{display:block;margin:10px 0}fieldset{padding:10px 15px;border:1px solid #dfe7eb;border-radius:8px}input[name="guest"]{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #869aa2;border-radius:7px;margin:5px 0 15px;font:inherit}button{background:#087567;color:white;border:0;border-radius:7px;padding:10px 14px;font:inherit;cursor:pointer}@media(max-width:680px){main{margin:12px}} </style></head>
+  <body><main><strong>TechSales Solutions GmbH</strong><h1>${h(item.title)}</h1><p>${item.minutes} Minuten. Lade deine Terminantwort herunter und sende sie an deinen TechSales-Ansprechpartner.</p><form>${bookingFields(item)}<button type="submit">Terminantwort herunterladen</button><p id="status" role="status"></p></form></main><script>
+  const metadata=${metadata};
+  document.querySelector('form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const fields=new FormData(event.currentTarget);
+    const slot=fields.get('slot'),guest=fields.get('guest').trim();
+    const status=document.querySelector('#status');
+    if (!guest||Date.parse(slot)<=Date.now()) {status.textContent='Gib deinen Namen ein und wähle einen zukünftigen Termin.';return;}
+    const answer={schema:'techsales-terminantwort-1',appointment:metadata.id,slot,guest};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;link.download='TechSales-Terminantwort.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    status.textContent='Die Antwortdatei wurde erstellt.';
+  });
+  <${'/script'}></body></html>`;
+}
+function downloadBooking(id) {
+  const item=readable('appointments',id);
+  if (item&&!item.selected&&canWrite('appointments')) downloadFile('TechSales-Terminwahl.html',bookingDocument(item),'text/html;charset=utf-8');
+}
+function bookingImport(id) {
+  const item=readable('appointments',id);
+  if (!item||item.selected||!canWrite('appointments')) return;
+  entityForm('Terminantwort importieren','booking-import',id,'<label class="wide">Terminantwort (.json)<input name="answer" type="file" accept=".json,application/json" required></label>',{submit:'Termin übernehmen'});
+}
+function bookedOverlap(slot,minutes,owner) {
+  const start=Date.parse(slot), end=start+minutes*60000;
+  return state.appointments.some(item=>{
+    const deal=rowBy('deals',item.deal);
+    if (!item.selected||!deal||companyFor(deal)?.owner!==owner) return false;
+    const booked=Date.parse(item.selected);
+    return start<booked+item.minutes*60000&&end>booked;
+  });
+}
+async function saveBookingImport(form) {
+  const file=form.elements.answer.files[0];
+  if (!file||file.size>16000||!canWrite('appointments')) return formError('Wähle eine gültige Terminantwort.');
+  let answer;
+  try {answer=JSON.parse(await file.text());} catch {return formError('Die Terminantwort ist keine gültige JSON-Datei.');}
+  if (!form.isConnected) return;
+  const item=readable('appointments',form.dataset.id);
+  if (!item||item.selected||!canWrite('appointments')) return formError('Zu diesem Vorschlag kann kein weiterer Termin übernommen werden.');
+  if (answer?.schema!=='techsales-terminantwort-1'||answer.appointment!==item.id||!item.slots.includes(answer.slot)||typeof answer.guest!=='string'||!answer.guest.trim()||answer.guest.length>80||Date.parse(answer.slot)<=Date.now()) return formError('Die Antwort passt zu keinem gültigen Termin dieses Vorschlags.');
+  const deal=readable('deals',item.deal);
+  if (bookedOverlap(answer.slot,item.minutes,companyFor(deal).owner)) return formError('Das zuständige Team hat bereits einen Termin in dieser Zeit.');
+  if (commit('Kundenaktivität','Terminantwort übernommen',data=>{
+    Object.assign(rowBy('appointments',item.id,data),{selected:answer.slot,guest:answer.guest.trim()});
+    recordActivity(data,{company:deal.company,deal:deal.id,kind:'Termin',title:item.title,body:`Termin vereinbart: ${showSlot(answer.slot)} Uhr.`,date:dateOffset(),source:'Terminwahl'});
+  },item.id)) {saved('Termin übernommen.');viewAppointment(item.id);}
+}
+function downloadCalendar(id) {
+  const item=readable('appointments',id);
+  if (!item?.selected) return;
+  const format=value=>new Date(value).toISOString().replaceAll(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+  const safe=value=>String(value).replaceAll('\\','\\\\').replaceAll(/[\r\n]+/g,'\\n').replaceAll(/[,;]/g,'\\$&');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TechSales//CRM//DE','BEGIN:VEVENT',`UID:${item.id}@techsales.example`,`DTSTAMP:${format(Date.now())}`,`DTSTART:${format(item.selected)}`,`DTEND:${format(Date.parse(item.selected)+item.minutes*60000)}`,`SUMMARY:${safe(item.title)}`,'END:VEVENT','END:VCALENDAR',''];
+  downloadFile('TechSales-Termin.ics',lines.join('\r\n'),'text/calendar;charset=utf-8');
+}
+
+
+function roleTree(parent='',depth=0,visited=new Set()) {
+  const nodes=state.roles.filter(item=>item.parent===parent&&!visited.has(item.id));
+  if (!nodes.length) return '';
+  return `<ul class="role-tree${depth===0?' root':''}">${nodes.map(item=>{
+    visited.add(item.id);
+    const edit=isAdmin()&&item.id!=='admin'?action('Bearbeiten','edit-role',{id:item.id,type:'plain-button'}):'';
+    return `<li><div class="role-node"><span class="metric-icon">${ic('users')}</span><div><strong>${h(item.name)}</strong><small>${h(roleScopes[item.scope])} · ${h(roleRights[item.rights])}${item.team?` · ${h(item.team)}`:''}</small></div>${edit}</div>${roleTree(item.id,depth+1,visited)}</li>`;
+  }).join('')}</ul>`;
+}
+function organisation() {
+  return `${heading('Unternehmen & Rollen','TechSales Solutions GmbH, ihre Unternehmensbereiche und die Zuständigkeiten im CRM.',isAdmin()?action('Rolle anlegen','new-role',{type:'primary',icon:'plus'}):'')}
+  <section class="panel panel-pad org-profile"><span class="metric-icon">${ic('building')}</span><div><h2>B2B-Softwarevertrieb</h2><p>Mittelständisches IT-Unternehmen mit rund 200 Mitarbeitenden. Firmen, Ansprechpartner, Käufe und Verkaufschancen werden über eine gemeinsame Kunden-ID verknüpft.</p></div></section>
+  <h2 class="section-title">Unternehmensbereiche</h2><div class="cards three">${departments.map(([title,icon,text])=>`<article class="panel info-card"><span class="metric-icon">${ic(icon)}</span><h2>${h(title)}</h2><p>${h(text)}</p></article>`).join('')}</div>
+  <section class="panel section-gap">${panelHead('Organigramm und Zugriffsrechte','Bei Teamzugriff gelten das eigene Team und die Teams untergeordneter Rollen.',action('Rollenansicht wechseln','switch-role'))}<div class="role-tree-wrap">${roleTree()}</div><p class="panel-pad sub">Der Rollenwechsel dient der Demo. Im Zielsystem prüft die CRM-API Identität und Rechte serverseitig bei jedem Zugriff.</p></section>`;
+}
+function switchRole() {
+  const text='Wähle die Sicht für die Vorführung. Diese lokale Rollenwahl dient dem Test der Oberfläche.';
+  entityForm('Rollenansicht wechseln','switch-role','',selectField('Rollenansicht','role',roleOptions(),role().id,{placeholder:'',wide:true}),{description:text,submit:'Rolle wechseln'});
+}
+function changeRole(form) {
+  const id=form.elements.role.value;
+  const target=rowBy('roles',id);
+  if (!target) return formError('Wähle eine vorhandene Rolle.');
+  if (target.id===role().id) return modal.close();
+  if (!commit('Rollen','Demo-Rolle gewechselt: '+target.name)) return;
+  activeRoleId=target.id;
+  try {sessionStorage.setItem('techsales-role',activeRoleId);} catch { /* Rolle gilt für diesen Tab. */ }
+  modal.close();
+  if (!pageAllowed(currentPage())) location.hash='uebersicht';
+  else render();
+  notify(`Aktive Rollenansicht: ${target.name}`);
+}
+function editRole(id) {
+  if (!isAdmin()||id==='admin') return;
+  const item=id?rowBy('roles',id):{};
+  if (!item) return;
+  const blocked=id?descendants(id):new Set();
+  const parents=roleOptions().filter(([key])=>!blocked.has(key));
+  entityForm(id?'Rolle bearbeiten':'Rolle anlegen','roles',id,
+    input('Rollenname','name',item.name,{wide:true})+selectField('Übergeordnete Rolle','parent',parents,item.parent??'admin',{placeholder:''})
+    +selectField('Datensicht','scope',choicesFrom(roleScopes),item.scope??'teams',{placeholder:''})
+    +selectField('Eigenes Team','team',choices(owners),item.team,{placeholder:'Ohne eigenes Team',required:false})
+    +selectField('Bearbeitungsrechte','rights',choicesFrom(roleRights).filter(([id])=>id!=='admin'),item.rights??'read',{placeholder:''}));
+}
+function saveRole(form) {
+  if (!isAdmin()||form.dataset.id==='admin') return;
+  const id=form.dataset.id||newId();
+  const item={id,...formValues(form)};
+  if (!item.name||!rowBy('roles',item.parent)||descendants(id).has(item.parent)||!Object.hasOwn(roleScopes,item.scope)||!Object.hasOwn(writeRights,item.rights)) return formError('Rollenname, Hierarchie und Berechtigung müssen gültig sein.');
+  if (state.roles.some(existing=>id!==existing.id&&folded(item.name)===folded(existing.name))) return formError('Diese Rolle ist bereits vorhanden.');
+  if (item.team&&!owners.includes(item.team)) return formError('Wähle ein gültiges Team.');
+  if (commit('Rollen',form.dataset.id?'Rolle aktualisiert':'Rolle angelegt',data=>updateRecord(data,'roles',item),id)) saved('Rolle gespeichert.');
+}
+function permittedPowerBi(value) {
+  try {
+    const url=new URL(value);
+    if (url.origin!=='https://app.powerbi.com'||url.username||url.password) return '';
+    if (url.pathname==='/reportEmbed'&&/^[\da-f-]{36}$/i.test(url.searchParams.get('reportId')??'')) return url.href;
+    if (/^\/groups\/(?:me|[\da-f-]{36})\/reports\/[\da-f-]{36}(?:\/[^/?]+)?\/?$/i.test(url.pathname)) return url.href;
+  } catch { /* URL unvollständig. */ }
+  return '';
+}
+function permittedSap(value) {
+  try {const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';} catch {return '';}
+}
+function managementMetrics() {
+  const month=filters.management.month;
+  const deals=rowsInMonth('deals','close',month);
+  const purchases=rowsInMonth('purchases','date',month);
+  const activity=rowsInMonth('activities','date',month);
+  const open=deals.filter(isOpen), won=deals.filter(deal=>deal.stage==='gewonnen'), lost=deals.filter(deal=>deal.stage==='verloren');
+  const winRate=won.length+lost.length>0 ? Math.round(won.length*100/(won.length+lost.length)) : null;
+  return {deals,purchases,activity,open,won,lost,winRate};
+}
+function managementRows() {
+  const {purchases,activity,open,won,lost,winRate}=managementMetrics();
+  const amounts=interests.map(interest=>[interest,forecast(open.filter(item=>companyFor(item).interest===interest))]);
+  const teams=owners.map(team=>{
+    const forTeam=items=>items.filter(item=>companyFor(item)?.owner===team);
+    const openDeals=forTeam(open), wonDeals=forTeam(won), closed=forTeam(lost).length+wonDeals.length;
+    return `<tr><td>${h(team)}</td><td class="number">${openDeals.length}</td><td class="number">${money(forecast(openDeals))}</td><td class="number">${money(amountOf(forTeam(purchases)))}</td><td class="number">${closed?`${Math.round(wonDeals.length*100/closed)} %`:'–'}</td><td class="number">${forTeam(activity).length}</td></tr>`;
+  });
+  return `<div class="kpis">${kpi('Prognose offen',money(forecast(open)),'Erwarteter Umsatz aus offenen Deals','trend')}${kpi('Gewonnenes Dealvolumen',money(amountOf(won)),(won.length===1?'1 gewonnener Deal':`${won.length} gewonnene Deals`),'check','blue')}${kpi('Kaufvolumen (Ist)',money(amountOf(purchases)),`${purchases.length} zugeordnete Käufe`,'euro','lilac')}${kpi('Abschlussquote',winRate===null?'–':`${winRate} %`,'Gewonnene ÷ abgeschlossene Deals','chart','gold')}</div>
+  <div class="split"><section class="panel">${panelHead('Prognose nach Produktinteresse','Gewichteter Umsatz aus offenen Deals')}${metricBars(amounts)}</section><section class="panel info-card"><h2>Berichtsdefinition</h2><div class="checklist"><div><b>Deals</b><span>Offene Deals nach erwartetem Datum, gewonnene und verlorene nach tatsächlichem Abschlussdatum.</span></div><div><b>Kaufvolumen</b><span>Kaufwerte nach Kaufdatum. Kaufvolumen und gewonnene Dealwerte sind getrennte Kennzahlen.</span></div><div><b>Aktivitäten</b><span>Manuell und über den Import erfasste Kundeninteraktionen im Zeitraum.</span></div></div></section></div>
+  ${sectionCard('Vergleich der Vertriebsteams',table(['Team',['Offene Deals'],['Prognose'],['Kaufvolumen'],['Abschlussquote'],['Aktivitäten']],teams))}`;
+}
+function managementPage() {
+  const url=permittedPowerBi(state.integrations.powerbi);
+  const months=monthsFor([...visible('deals').map(item=>item.close),...visible('purchases').map(item=>item.date),...visible('activities').map(item=>item.date)]);
+  const link=url?`<a class="secondary" href="${h(url)}" target="_blank" rel="noopener noreferrer">Power BI öffnen</a>`:'';
+  const embed=url&&new URL(url).pathname==='/reportEmbed'&&location.protocol==='https:'?action('Power BI einblenden','embed-powerbi'):'';
+  const report=sectionCard('Power BI',`<div class="panel-pad"><p class="sub">${url?'Der hinterlegte Organisationsbericht setzt eine Anmeldung und Berechtigung bei Microsoft voraus.':'Die lokale Ansicht berechnet die Kennzahlen aus dem CRM. Ein veröffentlichter Organisationsbericht kann unter Daten & Schnittstellen verbunden werden.'}</p><div class="actions wrap-actions section-gap">${link}${embed}${!url&&isAdmin()?pageLink('Zu den Schnittstellen','daten'):''}</div><div id="pbi-frame"></div></div>`);
+  return `${heading('Management-Dashboard','Standardisierte Kennzahlen für Vertrieb, Controlling und Geschäftsführung.',action('Managementreport als CSV','export-management',{icon:'chart'}))}<div class="filters">${selectFilter('management','month','Berichtsmonat',months,'Alle Monate')}</div><div id="filtered">${managementRows()}</div>${report}`;
+}
+function embedPowerBi() {
+  const url=permittedPowerBi(state.integrations.powerbi);
+  if (location.protocol!=='https:'||!url||new URL(url).pathname!=='/reportEmbed') return;
+  const frame=document.createElement('iframe');
+  frame.src=url;frame.title='Power BI Organisationsbericht';frame.referrerPolicy='no-referrer';frame.allowFullscreen=true;
+  document.querySelector('#pbi-frame')?.replaceChildren(frame);
+}
+function exportForecast() {
+  const rows=sortedDeals(forecastSelection()).map(deal=>{
+    const company=companyFor(deal), calc=probabilityInfo(deal);
+    return [deal.id,deal.title,company.name,company.owner,company.interest,pipelineFor(deal).name,phaseFor(deal).name,deal.close,deal.amount,calc.base,calc.value,weighted(deal)];
+  });
+  const headers=['Deal-ID','Verkaufschance','Firma','Team','Interesse','Pipeline','Phase','Abschlussdatum','Dealwert EUR','Basis Prozent','Angepasst Prozent','Gewichtet EUR'];
+  if (commit('Bericht','Prognose als CSV exportiert')) downloadFile('TechSales-Prognose.csv',csvText([headers,...rows]),'text/csv;charset=utf-8');
+}
+function exportManagement() {
+  const {purchases,activity,open,won,lost,winRate}=managementMetrics();
+  const month=filters.management.month||'Alle Monate';
+  const rows=[['Zeitraum','Kennzahl','Wert','Einheit'],[month,'Offene Deals',open.length,'Anzahl'],[month,'Offenes Dealvolumen',amountOf(open),'EUR'],[month,'Gewichtete Prognose',forecast(open),'EUR'],[month,'Gewonnenes Dealvolumen',amountOf(won),'EUR'],[month,'Gewonnen',won.length,'Anzahl'],[month,'Verloren',lost.length,'Anzahl'],[month,'Kaufvolumen',amountOf(purchases),'EUR'],[month,'Abschlussquote',winRate??'','Prozent'],[month,'Kundenaktivitäten',activity.length,'Anzahl']];
+  if (commit('Bericht','Managementreport als CSV exportiert')) downloadFile('TechSales-Managementreport.csv',csvText(rows),'text/csv;charset=utf-8');
+}
+const trainingTasks=[
+  ['start','CRM kennenlernen','Unternehmen und Organigramm öffnen. Prüfe, welche Rolle welche Daten sehen darf.','unternehmen'],
+  ['profile','Kundensicht nutzen','Finde eine Firma, öffne das Profil und sieh dir Kontakte, Kaufhistorie und Aktivitäten an.','interessenten'],
+  ['pipeline','Vertrieb vorbereiten','Öffne eine Verkaufschance und prüfe Phase, nächsten Schritt und Wiedervorlage.','pipeline'],
+  ['report','Managementreport lesen','Kontrolliere, wie offene Prognose, Kaufvolumen und Abschlussquote berechnet werden.','management'],
+  ['handoff','Betreuung dokumentieren','Prüfe eine Kundenbindungsmaßnahme und die Zuständigkeit für den nächsten Schritt.','kundenbindung'],
+];
+function onboardingPage() {
+  const current=new Set(state.training[role().id]??[]);
+  const percent=Math.round(current.size*100/trainingTasks.length);
+  const link=permittedSap(state.integrations.sap);
+  return `${heading('Einarbeitung','Der Lernpfad führt neue Mitarbeitende durch die wichtigsten CRM-Aufgaben.',link?`<a class="secondary" href="${h(link)}" target="_blank" rel="noopener noreferrer">SAP SuccessFactors öffnen</a>`:'')}
+    <div class="split"><section class="panel panel-pad"><h2>Dein CRM-Lernpfad</h2><p class="sub">${h(role().name)} · ${current.size} von ${trainingTasks.length} Aufgaben erledigt</p><progress class="progress-rail" aria-label="Fortschritt im CRM-Lernpfad" value="${percent}" max="100"></progress><div class="training-list">${trainingTasks.map(([key,title,text,page])=>`<div class="training-item"><label class="choice-row"><input type="checkbox" data-training="${key}"${current.has(key)?' checked':''}><span><b>${h(title)}</b><small>${h(text)}</small></span></label>${pageLink('Öffnen',page)}</div>`).join('')}</div></section>
+    <section class="panel info-card"><span class="metric-icon blue">${ic('clipboard')}</span><h2>SAP SuccessFactors</h2><p>Im Zielsystem weist HR den CRM-Lernpfad in SAP SuccessFactors zu. Die Checkliste zeigt lokal, welche Lernaufgaben neue Mitarbeitende bearbeiten und wie der Fortschritt sichtbar wird.</p><div class="actions wrap-actions section-gap">${action('Lernplan als CSV','export-training')}${isAdmin()?pageLink('SAP-Link pflegen','daten'):''}</div></section></div>`;
+}
+function trackTraining(field) {
+  const task=trainingTasks.find(([id])=>id===field.dataset.training);
+  if (!task) return;
+  if (commit('Einarbeitung',`Lernaufgabe ${field.checked?'abgeschlossen':'wieder geöffnet'}: ${task[1]}`,data=>{
+    const completed=new Set(data.training[role().id]??[]);
+    if (field.checked) completed.add(task[0]);else completed.delete(task[0]);
+    data.training[role().id]=[...completed];
+  })) {
+    render();
+    content.querySelector(`[data-training="${field.dataset.training}"]`)?.focus();
+  }
+}
+function exportTraining() {
+  if (commit('Einarbeitung','CRM-Lernplan exportiert')) downloadFile('TechSales-Lernplan.csv',csvText([['ID','Lernaufgabe','Beschreibung','Zielgruppe','Kriterium'],...trainingTasks.map(([id,title,description])=>[id,title,description,'Neue CRM-Anwender','Aufgabe praktisch durchgeführt'])]),'text/csv;charset=utf-8');
+}
+
+const waterfallPlan=[
+  ['analyse','M1','Anforderungsanalyse','Dezentrale Quellen, Zuständigkeiten, Reports und Einarbeitungsaufwand aufnehmen. Die zwölf Anforderungen und ihre Abnahmekriterien festhalten.','Anforderungskatalog und Testkriterien freigegeben.','Projektleitung und Fachbereich'],
+  ['design','M2','Systementwurf','Datenmodell, Fabric-Datenfluss, Datenrechte, Pipeline-Blueprint, BI-Kennzahlen und SAP-Lernpfad entwerfen. Schnittstellen und Fehlerfälle definieren.','Architektur, Datenvertrag und Rollenmatrix abgenommen.','IT und Fachbereich'],
+  ['implementation','M3','Implementierung','CRM-Oberfläche, Datenimport, Prognose, Berichte, Terminwahl, Einarbeitung und Logging umsetzen. Testdaten bereitstellen.','Technische Umsetzung abgeschlossen. Testumgebung freigegeben.','CRM-Entwicklung'],
+  ['test','M4','Systemtest und Fachabnahme','Importqualität, Rollen, Berichtskonsistenz, Angebot, Terminübergabe und Einarbeitung prüfen. Fehler korrigieren und nachtesten.','Kritische Tests bestanden. Fachliche Abnahme dokumentiert.','Qualitätssicherung und Vertrieb'],
+  ['migration','M5','Migration und Schulung','Excel-, E-Mail- und Notizdaten für die Übernahme bereinigen. Migration proben, Key User schulen und Betriebsübergabe vorbereiten.','Migrationsprobe, Schulungen und Rückfallplan freigegeben.','IT und Schulungsverantwortung'],
+  ['betrieb','M6','Einführung und Betrieb','Freigegebene Daten übernehmen, CRM produktiv schalten und Nutzung begleiten. Fehler, Datenqualität und Adoption evaluieren.','Go-live bestätigt. Verantwortliche für Betrieb und Support benannt.','Projektleitung und Betrieb'],
+];
+const teamRoles=[
+  ['projektleitung','Projektleitung',18,'Zeit, Budget, Risiken und Freigaben steuern.'],
+  ['product','Fachverantwortung Vertrieb',16,'Anforderungen, Vertriebsprozess und fachliche Abnahme verantworten.'],
+  ['umsetzung','CRM-Entwicklung & Datenmigration',30,'CRM, Fabric-Datenaufbereitung und Schnittstellen umsetzen.'],
+  ['test','Qualitätssicherung & Schulung',16,'Tests, SAP-Lernpfad, Schulung und Betriebsübergabe koordinieren.'],
+];
+const requirements=[
+  ['Daten zentral verwalten','Excel, E-Mails und persönliche Notizen zusammenführen, validieren und Dubletten prüfen.','daten'],
+  ['Zuständigkeiten eindeutig festhalten','Jede Firma hat ein Vertriebsteam. Hierarchische Rollen begrenzen die Datenansicht.','unternehmen'],
+  ['Kundendaten aus einem System abrufen','Das Firmenprofil verknüpft Stammdaten, Kontakte, Deals, Käufe und Aktivitäten.','interessenten'],
+  ['Standardisierte Berichte','Einheitliche Kennzahlen, Monatsfilter, CSV und vorbereitete Power-BI-Anbindung.','management'],
+  ['Einarbeitungsprogramm','CRM-Lernpfad mit Fortschritt und Einstieg in SAP SuccessFactors.','onboarding'],
+  ['Selbsterklärende Bedienung','Klare Beschriftungen, Suche, eine sichtbare Rollenansicht und einen geführten Lernpfad bereitstellen.','uebersicht'],
+  ['Interessen kategorisieren','Produktinteresse erfassen und in Firmenliste und Pipeline filtern.','interessenten'],
+  ['Unternehmen und Kundenkäufe abbilden','Organigramm, Managementansicht und Käufe über eine eindeutige Firmen-ID verknüpfen.','management'],
+  ['Vertriebspipelines erstellen','Blueprint anpassen, Vertriebsplan pflegen und Angebote, Verhandlungen und Termine dokumentieren.','pipeline'],
+  ['Verkaufschancen prognostizieren','Dealwert, Phase und Flags für Zahlungsverhalten und Bedarf transparent verrechnen.','prognose'],
+  ['Kundengewinnung und Analysen','Akquisemaßnahmen mit Ergebnissen dokumentieren und Kaufentwicklung je Kunde anzeigen.','akquise'],
+  ['Aktivitäten protokollieren und evaluieren','CRM-Änderungen, Kundenaktivitäten und Testergebnisse nachvollziehen.','protokoll'],
+];
+function projectPage() {
+  const first=waterfallPlan.find(([id])=>!state.approvals[id])?.[0];
+  const admin=isAdmin();
+  const approvals=waterfallPlan.map(([id,month,name,work,gate,owner])=>{
+    const approval=state.approvals[id];
+    return `<tr><td>${h(month)}</td><td class="wrap"><strong>${h(name)}</strong><span class="cell-secondary">${h(owner)}</span></td><td class="wrap">${h(work)}</td><td class="wrap">${h(gate)}</td><td>${approval?`${badge('Freigegeben','mint')}<span class="cell-secondary">${h(approval.by)} · ${showDate(approval.date)}</span><details class="compact-details"><summary>Vermerk</summary><p>${h(approval.note)}</p></details>`:admin&&first===id?action('Freigabe dokumentieren','approve-phase',{id}):badge(first===id?'Zur Freigabe':'Wartet auf Vorphase')}</td></tr>`;
+  });
+  const roles=admin?`<form class="role-form section-gap" id="team-form">${teamRoles.map(([key,title,days,work])=>`<label class="role-input"><strong>${h(title)} · ${days} PT</strong><span>${h(work)}</span><input name="${key}" value="${h(state.team[key]??'')}" placeholder="Name eintragen" maxlength="80"></label>`).join('')}<div><button class="primary" type="submit">Teamrollen speichern</button></div></form>`:teamRoles.map(([key,title,days,work])=>`<p class="section-gap"><strong>${h(title)} · ${days} PT</strong><br>${h(state.team[key]||work)}</p>`).join('');
+  const matrix=table(['Nr.','Fachliche Anforderung','Umsetzung und Prüfkriterium'],requirements.map(([title,text,page],index)=>`<tr><td>${index+1}</td><td class="wrap"><strong>${h(title)}</strong></td><td class="wrap">${h(text)} ${pageAllowed(page)?pageLink('Ansicht öffnen',page):''}</td></tr>`));
+  return `${heading('Projektplan zur CRM-Einführung','Wasserfallmodell für TechSales Solutions · sechs Monate mit verbindlicher Freigabe je Phase.')}
+  <div class="split"><section class="panel info-card"><h2>Vorgehen im Wasserfallmodell</h2><p>Jede Phase baut auf den freigegebenen Ergebnissen der vorherigen auf. Anforderungen, Architektur und Testkriterien werden vor der Implementierung festgelegt. Bei Änderungsbedarf bewertet die Projektleitung Auswirkungen auf Umfang, Zeit und Budget und legt die Entscheidung schriftlich vor.</p></section><section class="panel info-card"><h2>Ausgangslage und Ressourcen</h2><p>Kundendaten liegen verteilt in Excel, E-Mails und Notizen. Dadurch fehlen eine zentrale Kundensicht, klare Zuständigkeiten und zuverlässige Reports. Die Einarbeitung dauert entsprechend länger.</p><p class="sub">Planungsannahme: 80 interne Personentage. Projektleitung und Controlling legen die Kostenobergrenze in M1 fest.</p></section></div>
+  ${sectionCard('Phasen und Freigaben',table(['Monat','Phase','Arbeitspaket','Freigabekriterium','Status'],approvals))}
+  <div class="split section-gap"><section class="panel info-card"><h2>Rollen im Gruppenteam</h2>${roles}</section><section class="panel info-card"><h2>Abnahme und Evaluation</h2><div class="checklist"><div><b>Daten und Berechtigungen</b><span>Alle Pilotfirmen haben eindeutige IDs, mindestens einen Kontakt und ein verantwortliches Team. Team Nord kann keine Firmen von Süd abrufen.</span></div><div><b>Vertriebsfall und Prognose</b><span>Deal, Angebot, Terminwahl und Phasenwechsel sind nachvollziehbar. Referenzrechnungen stimmen mit Dashboard und CSV überein.</span></div><div><b>Nutzerakzeptanz</b><span>Mindestens vier von fünf Testpersonen legen ohne Hilfe eine Firma und einen Deal an und aktualisieren die Phase.</span></div><div><b>Betrieb</b><span>Migration, Zugriffsrechte, Berichte, Schulungszuweisung und Rückfallplan sind vor der Produktivsetzung geprüft.</span></div></div></section></div>
+  ${sectionCard('Anforderungen und Prüfkriterien',matrix)}<p class="source-note">Grundlage: Vorlesung „Dienstleistungsorientiertes Marketing“, Teil 3, PDF-Seiten 67–68 und Ausarbeitung der Gruppe.</p>`;
+}
+function approvePhase(id) {
+  if (!isAdmin()) return;
+  const phase=waterfallPlan.find(([key])=>!state.approvals[key]);
+  if (!phase||phase[0]!==id) return;
+  entityForm(`Freigabe · ${phase[2]}`,'phase-approval',id,input('Freigegeben durch','by','',{wide:true})+textarea('Ergebnis oder Freigabevermerk','note','',true),{description:phase[4],submit:'Freigabe speichern'});
+}
+function saveApproval(form) {
+  if (!isAdmin()) return;
+  const phase=waterfallPlan.find(([key])=>!state.approvals[key]);
+  const {by,note}=formValues(form);
+  if (!phase||phase[0]!==form.dataset.id||!by||!note) return formError('Es kann nur die nächste offene Phase freigegeben werden.');
+  if (commit('Projekt',`Wasserfallphase freigegeben: ${phase[2]}`,data=>{data.approvals[phase[0]]={by,note,date:dateOffset()};},phase[0])) saved('Freigabe gespeichert.');
+}
+function saveTeam(form) {
+  if (!isAdmin()) return;
+  const team=formValues(form);
+  if (commit('Projekt','Projektrollen gespeichert',data=>{data.team=team;})) notify('Teamrollen gespeichert.');
+}
+
+
+const importKinds={companies:'Firmen (Excel/CSV)',contacts:'Kontakte (Excel/CSV)',purchases:'Käufe (Excel/CSV)',email:'E-Mail (.eml)',note:'Persönliche Notiz (.txt)'};
+const sheetHeaders={
+  companies:['Firmenname','Branche','Standort','Produktinteresse','Zuständig','Zahlungsverhalten','Bedarfsindikator'],
+  contacts:['Firma','Vorname','Nachname','Funktion','E-Mail'],
+  purchases:['Firma','Produkt','Kaufdatum','Kaufwert','Bestellnummer','Rechnungsstatus'],
+};
+let importPreview=null;
+
+function dataPage() {
+  const rows=state.imports.map(item=>`<tr><td class="wrap">${h(item.filename)}</td><td>${h(item.source)}</td><td>${h(formatTimestamp.format(new Date(item.at)))}</td><td class="number">${item.input}</td><td class="number">${item.accepted}</td><td class="number">${item.skipped}</td><td class="number">${item.errors}</td></tr>`);
+  return `${heading('Daten & Schnittstellen','Quelldaten aufbereiten, ins CRM übernehmen und Berichte mit konsistenten Daten versorgen.',action('Import starten','new-import',{icon:'plus',type:'primary'}))}
+    <div class="data-flow"><article class="panel info-card"><span class="metric-icon">${ic('clipboard')}</span><h2>Bronze · Eingang</h2><p>Excel, E-Mail und Notizen werden mit Dateiname, Quelle und Importzeit erfasst. Fabric Data Factory erhält im Zielsystem die Rohdaten.</p></article><article class="panel info-card"><span class="metric-icon blue">${ic('columns')}</span><h2>Silver · Aufbereitung</h2><p>Spalten, Formate, Zuständigkeiten und Firmenzuordnung prüfen. Doppelte Einträge bleiben bei der Übernahme außen vor.</p></article><article class="panel info-card"><span class="metric-icon lilac">${ic('chart')}</span><h2>Gold · Auswertung</h2><p>CRM und Reports nutzen verknüpfte Firmen-, Deal-, Kauf- und Aktivitätsdaten. Der Fabric-Export liefert normalisierte Tabellen.</p></article></div>
+    ${sectionCard('Importprotokoll',table(['Datei','Quelle','Zeitpunkt',['Zeilen'],['Übernommen'],['Dubletten'],['Fehler']],rows,'Noch keine Dateien importiert.'))}
+    <div class="split section-gap"><section class="panel info-card"><h2>Microsoft Fabric & CRM-API</h2><p>Der Lakehouse-Export enthält stabile Firmen-IDs, verknüpfte Käufe und Deals sowie vorberechnete Prognosewerte. Das Fabric-Notebook verarbeitet diesen Export zu Delta-Tabellen im Ziel-Lakehouse.</p><div class="actions wrap-actions section-gap">${action('Lakehouse-Daten als JSON','export-lakehouse')}${action('Kundendaten als JSON','export-customers')}</div><p class="sub section-gap">Im Zielsystem liest die CRM-API freigegebene Silver-/Gold-Daten. Änderungen gehen über die CRM-API in eine operative Schreibschicht und werden nach Fabric synchronisiert.</p></section>
+    <section class="panel info-card"><h2>Power BI & SAP SuccessFactors</h2><p>Hinterlege einen Power-BI-Organisationsbericht und den Link zum Onboarding oder Lernpfad in SAP SuccessFactors. In der Demo bleiben Daten und Lernfortschritt im Browser.</p><div class="actions wrap-actions section-gap">${action('Links pflegen','integration-settings')}${action('Power-BI-Kennzahlen als DAX','export-dax')}</div></section></div>
+    <section class="panel info-card section-gap"><h2>Architektur und Herstellerdokumentation</h2><div class="reference-links"><a href="TechSales%20Architektur.png" target="_blank" rel="noopener">TechSales Architekturdiagramm</a><a href="TechSales%20Fabric%20Notebook.py" download>Fabric-Notebook herunterladen</a><a href="https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture" target="_blank" rel="noopener noreferrer">Fabric Medallion-Architektur</a><a href="https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-sql-analytics-endpoint" target="_blank" rel="noopener noreferrer">Fabric SQL-Analyseendpunkt</a><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-embed-secure" target="_blank" rel="noopener noreferrer">Power BI sicher einbetten</a><a href="https://help.sap.com/docs/successfactors-onboarding/implementing-onboarding/onboarding-process-overview" target="_blank" rel="noopener noreferrer">SAP SuccessFactors Onboarding</a></div></section>`;
+}
+function integrationSettings() {
+  if (!isAdmin()) return;
+  entityForm('Schnittstellen konfigurieren','integrations','',input('Power-BI-Organisationsbericht (HTTPS)','powerbi',state.integrations.powerbi,{type:'url',required:false,wide:true,max:800})+input('SAP SuccessFactors Onboarding oder Learning (HTTPS)','sap',state.integrations.sap,{type:'url',required:false,wide:true,max:800}),{description:'Verwende einen autorisierten Bericht aus dem Power-BI-Arbeitsbereich und den Link aus eurem SAP-Tenant.'});
+}
+function saveIntegrationSettings(form) {
+  if (!isAdmin()) return;
+  const {powerbi,sap}=formValues(form);
+  const urls={powerbi:permittedPowerBi(powerbi),sap:permittedSap(sap)};
+  if (powerbi&&!urls.powerbi) return formError('Verwende den Organisationsbericht oder die sichere Einbettungs-URL von app.powerbi.com.');
+  if (sap&&!urls.sap) return formError('Der SAP-Link muss eine gültige HTTPS-Adresse sein.');
+  if (commit('Schnittstelle','Verweise auf Organisationssysteme gepflegt',data=>{data.integrations=urls;})) saved('Verweise gespeichert.');
+}
+function openImport() {
+  if (!isAdmin()) return;
+  importPreview=null;
+  entityForm('Datei importieren','import-preview','',
+    selectField('Datenart','kind',choicesFrom(importKinds),'companies',{placeholder:'',wide:true})
+    +'<div id="import-company" class="wide" hidden>'+selectField('Firma zuordnen','company',companyOptions(),'',{required:false,wide:true})+'</div>'
+    +'<label class="wide">Datei <input name="file" type="file" accept=".csv,.xlsx" required></label>',
+    {description:'Bei Excel wird das erste Arbeitsblatt gelesen. Die erste Zeile enthält Überschriften. Vor der Übernahme siehst du die Zuordnung und Fehler.',submit:'Import prüfen',extra:`<div id="import-columns" class="notice section-gap"></div>${action('CSV-Vorlage herunterladen','import-template')}`});
+  updateImportForm();
+}
+function updateImportForm() {
+  const form=document.querySelector('#entity-form');
+  if (form?.dataset.entity!=='import-preview') return;
+  const kind=form.elements.kind.value;
+  const tabular=Object.hasOwn(sheetHeaders,kind);
+  form.elements.file.accept=tabular?'.csv,.xlsx':kind==='email'?'.eml':'.txt';
+  form.elements.company.required=!tabular;
+  form.querySelector('#import-company').hidden=tabular;
+  form.querySelector('[data-action="import-template"]').hidden=!tabular;
+  form.querySelector('#import-columns').textContent=tabular?`Spalten: ${sheetHeaders[kind].join(' · ')}`:kind==='email'?'Für die Kundenhistorie werden Betreff, Absender, Datum und Text gelesen. Anhänge bleiben außen vor.':'Die Notiz wird mit der ausgewählten Firma verknüpft.';
+}
+function downloadImportTemplate() {
+  const kind=document.querySelector('#entity-form')?.elements.kind.value;
+  if (!kind||!Object.hasOwn(sheetHeaders,kind)) return;
+  const rows={companies:['Beispielfirma GmbH','IT','Stuttgart',interests[0],owners[0],'Unbekannt','Normal'],contacts:['Auenwerk Logistik GmbH','Mara','Muster','Einkauf','mara@beispiel.example'],purchases:['Birkpilot Services GmbH','Cloud-Support',dateOffset(),1250,'BEISPIEL-01','Bezahlt']};
+  downloadFile(`TechSales-Import-${kind}.csv`,csvText([sheetHeaders[kind],rows[kind]]),'text/csv;charset=utf-8');
+}
+function parseCsv(text) {
+  const normalized=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const firstLine=normalized.split('\n')[0];
+  const candidates=[';','\t',','];
+  const delimiter=candidates.reduce((best,value)=>firstLine.split(value).length>firstLine.split(best).length?value:best,';');
+  const rows=[];
+  let row=[],value='',quoted=false;
+  for (let index=0;index<normalized.length;index++) {
+    const character=normalized[index];
+    if (quoted) {
+      if (character==='"'&&normalized[index+1]==='"') {value+='"';index++;}
+      else if (character==='"') quoted=false;
+      else value+=character;
+    } else if (character==='"'&&!value) quoted=true;
+    else if (character===delimiter) {row.push(value);value='';}
+    else if (character==='\n') {row.push(value);rows.push(row);row=[];value='';}
+    else value+=character;
+  }
+  if (quoted) throw new Error('Die CSV-Datei enthält ein nicht geschlossenes Anführungszeichen.');
+  if (row.length||value) {row.push(value);rows.push(row);}
+  return rows;
+}
+function zipFiles(buffer) {
+  const view=new DataView(buffer);
+  let end=buffer.byteLength-22;
+  for (;end>=Math.max(0,buffer.byteLength-65557);end--) if (view.getUint32(end,true)===0x06054b50&&end+22+view.getUint16(end+20,true)===buffer.byteLength) break;
+  if (end<Math.max(0,buffer.byteLength-65557)) throw new Error('Die Datei ist kein lesbares XLSX-Archiv.');
+  const count=view.getUint16(end+10,true);
+  let at=view.getUint32(end+16,true);
+  if (count>10000||at>=end) throw new Error('Das XLSX-Archiv ist zu groß oder ungültig.');
+  const entries=new Map();
+  const decode=new TextDecoder();
+  for (let index=0;index<count;index++) {
+    if (at+46>end||view.getUint32(at,true)!==0x02014b50) throw new Error('Das XLSX-Archiv ist beschädigt.');
+    const nameSize=view.getUint16(at+28,true), extra=view.getUint16(at+30,true), comment=view.getUint16(at+32,true);
+    if (at+46+nameSize+extra+comment>end) throw new Error('Das XLSX-Archiv ist beschädigt.');
+    const name=decode.decode(new Uint8Array(buffer,at+46,nameSize));
+    entries.set(name,{compression:view.getUint16(at+10,true),bytes:view.getUint32(at+20,true),size:view.getUint32(at+24,true),offset:view.getUint32(at+42,true)});
+    at+=46+nameSize+extra+comment;
+  }
+  return async name=>{
+    const entry=entries.get(name);
+    if (!entry) return '';
+    if (entry.size>5000000||entry.offset+30>buffer.byteLength||view.getUint32(entry.offset,true)!==0x04034b50) throw new Error('Ein Teil der XLSX-Datei ist zu groß oder beschädigt.');
+    const start=entry.offset+30+view.getUint16(entry.offset+26,true)+view.getUint16(entry.offset+28,true);
+    if (start+entry.bytes>buffer.byteLength) throw new Error('Das XLSX-Archiv ist unvollständig.');
+    const raw=new Uint8Array(buffer,start,entry.bytes);
+    if (!entry.compression) return decode.decode(raw);
+    if (entry.compression!==8||typeof DecompressionStream!=='function') throw new Error('Dieses XLSX-Format kann hier nicht gelesen werden. Speichere das Blatt in Excel als CSV.');
+    const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    let total=0,text='';
+    const decoder=new TextDecoder();
+    try {
+      for (;;) {
+        const {done,value}=await stream.read();
+        if (done) break;
+        total+=value.byteLength;
+        if (total>5000000) throw new Error('Das entpackte Arbeitsblatt ist zu groß.');
+        text+=decoder.decode(value,{stream:true});
+      }
+      if (total!==entry.size) throw new Error('Ein Teil der XLSX-Datei ist beschädigt.');
+      return text+decoder.decode();
+    } finally {stream.cancel().catch(()=>{});}
+  };
+}
+function parseXml(raw) {
+  if (!raw||/<!DOCTYPE/i.test(raw)) throw new Error('Das XLSX-Arbeitsblatt ist ungültig.');
+  const xml=new DOMParser().parseFromString(raw,'application/xml');
+  if (xml.querySelector('parsererror')) throw new Error('Das XLSX-Arbeitsblatt ist beschädigt.');
+  return xml;
+}
+function xmlNodes(node,name) {return [...node.getElementsByTagNameNS('*',name)];}
+async function readXlsx(file) {
+  const entry=zipFiles(await file.arrayBuffer());
+  const workbook=parseXml(await entry('xl/workbook.xml'));
+  const sheet=xmlNodes(workbook,'sheet')[0];
+  const relationId=[...(sheet?.attributes??[])].find(attribute=>attribute.localName==='id')?.value;
+  const relations=parseXml(await entry('xl/_rels/workbook.xml.rels'));
+  const target=xmlNodes(relations,'Relationship').find(relation=>relation.getAttribute('Id')===relationId&&relation.getAttribute('Type')?.endsWith('/worksheet'))?.getAttribute('Target');
+  if (!target) throw new Error('Es wurde kein erstes Excel-Arbeitsblatt gefunden.');
+  const path=target.startsWith('/')?target.slice(1):`xl/${target}`;
+  const grid=parseXml(await entry(path));
+  const sharedRaw=await entry('xl/sharedStrings.xml');
+  const shared=sharedRaw?xmlNodes(parseXml(sharedRaw),'si').map(item=>xmlNodes(item,'t').map(node=>node.textContent).join('')):[];
+  const date1904=['true','1'].includes(xmlNodes(workbook,'workbookPr')[0]?.getAttribute('date1904'));
+  const rows=xmlNodes(grid,'row').slice(0,1002).map(row=>{
+    const cells=[];
+    xmlNodes(row,'c').forEach(cell=>{
+      const letters=(cell.getAttribute('r')??'').match(/^[A-Z]+/)?.[0];
+      const index=letters?[...letters].reduce((value,letter)=>value*26+letter.charCodeAt(0)-64,0)-1:cells.length;
+      if (index>199) return;
+      const type=cell.getAttribute('t');
+      const value=xmlNodes(cell,'v')[0]?.textContent??'';
+      cells[index]=type==='s'?shared[Number(value)]??'':type==='inlineStr'?xmlNodes(cell,'t').map(node=>node.textContent).join(''):value;
+    });
+    return Array.from(cells,value=>value??'');
+  });
+  return {rows,date1904};
+}
+function decodeText(buffer) {
+  const bytes=new Uint8Array(buffer);
+  if (bytes[0]===255&&bytes[1]===254) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0]===254&&bytes[1]===255) return new TextDecoder('utf-16be').decode(bytes);
+  try {return new TextDecoder('utf-8',{fatal:true}).decode(bytes);} catch {return new TextDecoder('windows-1252').decode(bytes);}
+}
+function decodeMimeValue(value,charset='utf-8',encoding='') {
+  try {
+    const bytes=encoding==='base64'?Uint8Array.from(atob(value.replace(/\s/g,'')),char=>char.charCodeAt(0)):
+      Uint8Array.from(value.replace(/=\r?\n/g,'').replace(/=([\da-f]{2})/gi,(_,hex)=>String.fromCharCode(parseInt(hex,16))),char=>char.charCodeAt(0));
+    return new TextDecoder(charset).decode(bytes);
+  } catch {return value;}
+}
+function stripMailHtml(text) {
+  return text.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,'').replace(/<(?:br\s*\/?|\/(?:p|div|li))>/gi,'\n').replace(/<[^>]*>/g,'').replace(/&(amp|lt|gt|quot|nbsp|#39);/g,(_match,key)=>({amp:'&',lt:'<',gt:'>',quot:'"',nbsp:' ','#39':"'"}[key]));
+}
+function parseMail(text,depth=0) {
+  const normalized=text.replace(/\r\n?/g,'\n');
+  const split=normalized.indexOf('\n\n');
+  if (split<0||depth>5) return {headers:{},text:''};
+  const headerText=normalized.slice(0,split).replace(/\n[\t ]+/g,' ');
+  const headers=Object.fromEntries(headerText.split('\n').filter(line=>line.includes(':')).map(line=>[line.slice(0,line.indexOf(':')).toLowerCase(),line.slice(line.indexOf(':')+1).trim()]));
+  const type=headers['content-type']||'text/plain';
+  if (/attachment/i.test(headers['content-disposition']??'')) return {headers,text:''};
+  let body=normalized.slice(split+2);
+  if (/^multipart\//i.test(type)) {
+    const marker=type.match(/boundary\s*=\s*(?:"([^"]+)"|([^\s;]+))/i);
+    const boundary=marker?.[1]??marker?.[2];
+    if (!boundary) return {headers,text:''};
+    const parts=body.split(`--${boundary}`).slice(1,-1).slice(0,30).map(raw=>parseMail(raw.replace(/^\n/,''),depth+1));
+    return {headers,text:parts.find(part=>part.text&&/^text\/plain/i.test(part.headers['content-type']||'text/plain'))?.text??parts.find(part=>part.text)?.text??''};
+  }
+  if (!/^text\/(?:plain|html)/i.test(type)) return {headers,text:''};
+  const charset=type.match(/charset\s*=\s*["']?([^\s;"']+)/i)?.[1]??'utf-8';
+  const encoding=headers['content-transfer-encoding']?.toLowerCase();
+  if (encoding==='base64'||encoding==='quoted-printable') body=decodeMimeValue(body,charset,encoding);
+  return {headers,text:(/^text\/html/i.test(type)?stripMailHtml(body):body).trim()};
+}
+function mimeHeader(value='') {
+  return value.replace(/=\?([^?]+)\?([bq])\?([^?]*)\?=/gi,(_all,charset,mode,text)=>decodeMimeValue(mode.toLowerCase()==='q'?text.replaceAll('_',' '):text,charset,mode.toLowerCase()==='b'?'base64':'quoted-printable'));
+}
+function colKey(value) {return folded(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[^a-z0-9]/g,'');}
+function normalizeAmount(value) {
+  let raw=String(value??'').trim().replace(/\s/g,'');
+  if (raw.includes(',')) raw=raw.replaceAll('.','').replace(',','.');
+  if (!/^\d{1,10}(?:\.\d{1,2})?$/.test(raw)) return NaN;
+  const amount=Number(raw);
+  return amount<=1000000000?cents(amount)/100:NaN;
+}
+function importDate(value,date1904=false) {
+  const raw=String(value??'').trim();
+  if (validDate(raw)) return raw;
+  const de=raw.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (de) {const result=`${de[3]}-${de[2].padStart(2,'0')}-${de[1].padStart(2,'0')}`;return validDate(result)?result:'';}
+  if (/^\d{1,5}(?:\.0+)?$/.test(raw)&&Number(raw)>=61) return new Date(Date.UTC(date1904?1904:1899,date1904?0:11,date1904?1:30)+Number(raw)*86400000).toISOString().slice(0,10);
+  return '';
+}
+function prepareTable(kind,rows,source,date1904=false) {
+  const headerIndex=rows.findIndex(row=>row.some(value=>String(value??'').trim()));
+  if (headerIndex<0) throw new Error('Die Datei enthält keine Daten.');
+  const headers=rows[headerIndex].map(colKey);
+  const firstRequired=kind==='companies'?['firmenname','firma','name']:['firma','firmenname','crmid'];
+  if (!firstRequired.some(key=>headers.includes(key))) throw new Error('Die Spalte Firma/Firmenname fehlt. Prüfe die Vorlage.');
+  const records=rows.slice(headerIndex+1).map((cells,index)=>({cells,line:headerIndex+index+2})).filter(row=>row.cells.some(value=>String(value??'').trim()));
+  if (!records.length) throw new Error('Die Tabelle enthält nur Überschriften.');
+  if (records.length>1000) throw new Error('Importiere höchstens 1.000 Datenzeilen pro Datei.');
+  const seen=new Set(kind==='companies'?state.companies.map(item=>folded(item.name)):kind==='contacts'?state.contacts.map(item=>folded(item.email)):state.purchases.map(item=>`${item.company}|${folded(item.reference)}`));
+  const companies=new Map(state.companies.flatMap(item=>[[folded(item.name),item],[folded(item.id),item]]));
+  return records.map(({cells,line})=>{
+    const pick=(...names)=>String(cells[headers.findIndex(key=>names.includes(key))]??'').trim();
+    const company=companies.get(folded(pick('firma','firmenname','crmid')));
+    let item, key, reason='';
+    if (kind==='companies') {
+      const name=pick('firmenname','firma','name'),industry=pick('branche','industry'),city=pick('standort','stadt','city');
+      const interest=interests.find(data=>folded(data)===folded(pick('produktinteresse','interesse')));
+      const owner=owners.find(data=>folded(data)===folded(pick('zustandig','team','zustandigkeit')));
+      const paymentValue=pick('zahlungsverhalten','zahlungsstatus');
+      const demandValue=pick('bedarfsindikator','bedarf');
+      const flag=(record,value,fallback)=>value?Object.keys(record).find(key=>folded(key)===folded(value)||folded(record[key][0])===folded(value)):fallback;
+      const payment=flag(paymentFlags,paymentValue,'unbekannt'),demand=flag(demandFlags,demandValue,'normal');
+      item={id:newId(),name,industry,city,interest,owner,payment,demand,source};
+      key=folded(name);
+      if (!name||!industry||!city||!interest||!owner||!payment||!demand) reason='Name, Branche, Standort, Kategorie, Team oder Attribut prüfen.';
+    } else if (kind==='contacts') {
+      const first=pick('vorname','firstname'),last=pick('nachname','lastname'),email=pick('email'),role=pick('funktion','position');
+      item={id:newId(),company:company?.id,first,last,email,role,source};
+      key=folded(email);
+      if (!company||!first||!last||!role||!mailIsValid(email)) reason='Firma, Name, Funktion oder E-Mail-Adresse prüfen.';
+    } else {
+      const product=pick('produkt','leistung'), date=importDate(pick('kaufdatum','datum'),date1904);
+      const amount=normalizeAmount(pick('kaufwert','wert','betrag','betrageur'));
+      const reference=pick('bestellnummer','referenz');
+      const status=['Offen','Bezahlt','Überfällig'].find(item=>folded(item)===folded(pick('rechnungsstatus','status')));
+      item={id:newId(),company:company?.id,product,date,amount,reference,status,source};
+      key=`${company?.id}|${folded(reference)}`;
+      if (!company||!product||!date||!Number.isFinite(amount)||!reference||!status) reason='Firma, Kaufdatum, Betrag, Bestellnummer oder Rechnungsstatus prüfen.';
+    }
+    if (!reason&&Object.values(item).some(value=>typeof value==='string'&&value.length>240)) reason='Ein Feld überschreitet 240 Zeichen.';
+    const label=item.name??item.email??`${item.product||'Kauf'} · ${item.reference||''}`;
+    if (reason) return {line,label,status:'error',reason};
+    if (seen.has(key)) return {line,label,status:'duplicate',reason:'Eindeutiger Schlüssel ist bereits vorhanden.'};
+    seen.add(key);
+    return {line,label,status:'ready',item};
+  });
+}
+function mailIsValid(value) {return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);}
+function prepareActivity(kind,text,companyId,filename) {
+  if (!readable('companies',companyId)) throw new Error('Wähle die Firma für diese Kundenaktivität.');
+  const source=kind==='email'?'E-Mail-Import':'Notizimport';
+  const parsed=kind==='email'?parseMail(text):null;
+  const subject=parsed?mimeHeader(parsed.headers.subject):filename.replace(/\.[^.]+$/,'');
+  const sender=parsed?mimeHeader(parsed.headers.from):'';
+  const date=Date.parse(parsed?.headers.date??'');
+  const day=Number.isFinite(date)?new Date(date).toISOString().slice(0,10):dateOffset();
+  const content=(parsed?.text??text).trim();
+  if (!content) throw new Error('Die Datei enthält keinen lesbaren Nachrichtentext.');
+  const body=(sender?`Absender: ${sender}\n\n${content}`:content).slice(0,4000);
+  const title=(subject||source).slice(0,120);
+  const already=state.activities.some(item=>item.company===companyId&&item.source===source&&item.title===title&&item.body===body);
+  const item={id:newId(),company:companyId,deal:'',kind:kind==='email'?'E-Mail':'Notiz',date:day,title,body,role:role().id,source};
+  return [{line:1,label:title,status:already?'duplicate':'ready',reason:already?'Diese Kundenaktivität wurde bereits importiert.':content.length>4000?'Text für das CRM auf 4.000 Zeichen gekürzt.':'',item}];
+}
+async function previewImport(form) {
+  if (!isAdmin()) return;
+  const file=form.elements.file.files[0];
+  const kind=form.elements.kind.value;
+  const company=form.elements.company.value;
+  if (!file||file.size>2000000) return formError('Wähle eine Datei mit maximal 2 MB.');
+  const ext=file.name.split('.').pop().toLowerCase();
+  const source=ext==='xlsx'?'Excel':ext==='csv'?'CSV':kind==='email'?'E-Mail':'Persönliche Notiz';
+  const revision=state.revision;
+  const submit=form.querySelector('button[type="submit"]');
+  submit.disabled=true;
+  try {
+    let rows;
+    if (Object.hasOwn(sheetHeaders,kind)&&['xlsx','csv'].includes(ext)) {
+      const workbook=ext==='xlsx'?await readXlsx(file):{rows:parseCsv(decodeText(await file.arrayBuffer()))};
+      rows=prepareTable(kind,workbook.rows,source,workbook.date1904);
+    } else if ((kind==='email'&&ext==='eml')||(kind==='note'&&ext==='txt')) {
+      rows=prepareActivity(kind,decodeText(await file.arrayBuffer()),company,file.name);
+    } else throw new Error('Das Dateiformat passt nicht zur gewählten Datenart.');
+    if (!form.isConnected||!isAdmin()) return;
+    importPreview={kind:Object.hasOwn(sheetHeaders,kind)?kind:'activities',rows,source,filename:file.name,revision};
+    showImportPreview(importPreview);
+  } catch (error) {
+    if (!form.isConnected) return;
+    formError(error.message||'Die Datei konnte nicht gelesen werden.');
+    commit('Import','Datei bei der Importprüfung abgewiesen');
+  } finally {submit.disabled=false;}
+}
+function showImportPreview(preview) {
+  const ready=preview.rows.filter(row=>row.status==='ready').length;
+  const rows=preview.rows.map(row=>`<tr><td>${row.line}</td><td class="wrap">${h(row.label||'–')}</td><td>${badge({ready:'Übernehmen',duplicate:'Dublette',error:'Fehler'}[row.status],{ready:'mint',duplicate:'gold',error:'rose'}[row.status])}</td><td class="wrap">${h(row.reason||'–')}</td></tr>`);
+  showModal('Importprüfung',`<div class="modal-body"><p class="form-hint">${h(preview.filename)} · ${ready} von ${preview.rows.length} Einträgen können übernommen werden.</p>${table(['Zeile','Eintrag','Status','Hinweis'],rows)}</div>`,detailFooter(action(ready?'Gültige Einträge übernehmen':'Prüfung protokollieren','commit-import',{type:'primary'})),true);
+}
+function applyImport() {
+  if (!isAdmin()||!importPreview) return;
+  const {kind,rows,source,filename,revision}=importPreview;
+  if (revision!==state.revision) {openImport();return formError('Die Ausgangsdaten wurden geändert. Prüfe die Datei erneut.');}
+  const accepted=rows.filter(row=>row.status==='ready');
+  const run={id:newId(),source,filename,at:new Date().toISOString(),input:rows.length,accepted:accepted.length,skipped:rows.filter(row=>row.status==='duplicate').length,errors:rows.filter(row=>row.status==='error').length};
+  if (commit('Import',`${run.accepted} übernommen, ${run.skipped} Dubletten, ${run.errors} Fehler`,data=>{
+    data[kind].push(...accepted.map(row=>row.item));
+    data.imports.unshift(run);
+  },run.id)) {
+    importPreview=null;
+    saved(`${run.accepted} Einträge übernommen. ${run.skipped} Dubletten, ${run.errors} fehlerhafte Einträge.`);
+  }
+}
+
+
+function customerProjection(company) {
+  const deals=visible('deals').filter(deal=>deal.company===company.id);
+  const purchases=visible('purchases').filter(item=>item.company===company.id);
+  const contacts=visible('contacts').filter(item=>item.company===company.id);
+  const activities=visible('activities').filter(item=>item.company===company.id);
+  return {customer:company,contacts,deals:deals.map(deal=>({...deal,phase:phaseFor(deal)?.name,probability:probabilityInfo(deal).value,weighted_eur:weighted(deal)})),purchases,activities,metrics:{purchase_eur:amountOf(purchases),open_forecast_eur:forecast(deals.filter(isOpen))}};
+}
+function exportCustomers() {
+  const payload={schema:'techsales-customers-1',route:'/api/v1/customers',generated_at:new Date().toISOString(),role:role().name,data:visible('companies').map(customerProjection)};
+  if (commit('Schnittstelle','Kundensicht der aktiven Rolle exportiert')) downloadFile('TechSales-Kundendaten.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
+}
+function lakehousePayload() {
+  return {schema:'techsales-lakehouse-1',export_id:newId(),generated_at:new Date().toISOString(),tables:{
+    companies:state.companies.map(item=>({company_id:item.id,name:item.name,industry:item.industry,city:item.city,interest:item.interest,owner:item.owner,assignee:item.assignee||null,payment_flag:item.payment,demand_flag:item.demand,source:item.source,is_customer:isCustomer(item.id)})),
+    contacts:state.contacts.map(item=>({contact_id:item.id,company_id:item.company,first_name:item.first,last_name:item.last,job_title:item.role,email:item.email})),
+    purchases:state.purchases.map(item=>({purchase_id:item.id,company_id:item.company,product:item.product,purchase_date:item.date,amount_eur:item.amount,reference:item.reference,invoice_status:item.status})),
+    deals:state.deals.map(item=>({deal_id:item.id,company_id:item.company,contact_id:item.contact||null,title:item.title,assignee:item.assignee||null,pipeline:pipelineFor(item)?.name,phase:phaseFor(item)?.name,state:isOpen(item)?'open':item.stage==='gewonnen'?'won':'lost',close_date:item.close,next_action:item.next||null,amount_eur:item.amount,base_probability:phaseFor(item)?.chance??0,probability:probabilityInfo(item).value,weighted_eur:weighted(item)})),
+    activities:state.activities.map(item=>({activity_id:item.id,company_id:item.company,deal_id:item.deal||null,kind:item.kind,activity_date:item.date,source:item.source})),
+    acquisition:state.acquisition.map(item=>({action_id:item.id,company_id:item.company||null,channel:item.channel,interest:item.interest,owner:item.owner,due_date:item.due,status:item.status})),
+  }};
+}
+function exportLakehouse() {
+  if (!isAdmin()) return;
+  const payload=lakehousePayload();
+  if (commit('Schnittstelle','Normalisierte Tabellen für Fabric exportiert')) downloadFile('TechSales-Lakehouse.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
+}
+function exportDax() {
+  if (!isAdmin()) return;
+  const dax = `// TechSales Solutions · Measures für das Fabric-Gold-Modell
+// techsales_gold_customers[company_key] 1:n deals/purchases/activities[company_key]
+// Kalender mit close_date, purchase_date und activity_date der Fakten verknüpfen.
+// Die folgenden Definitionen als einzelne Measures in Power BI übernehmen.
+
+Aktiver Export =
+    MAXX(TOPN(1, ALL(techsales_gold_publish), techsales_gold_publish[exported_at], DESC, techsales_gold_publish[snapshot_id], DESC), techsales_gold_publish[snapshot_id])
+
+Offene Deals =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(COUNTROWS(techsales_gold_deals), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] = "open")
+
+Offenes Dealvolumen =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(SUM(techsales_gold_deals[amount_eur]), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] = "open")
+
+Gewichtete Prognose =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(SUM(techsales_gold_deals[weighted_eur]), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] = "open")
+
+Gewonnenes Dealvolumen =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(SUM(techsales_gold_deals[amount_eur]), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] = "won")
+
+Gewonnene Deals =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(COUNTROWS(techsales_gold_deals), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] = "won")
+
+Abgeschlossene Deals =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(COUNTROWS(techsales_gold_deals), techsales_gold_deals[snapshot_id] = ExportID, techsales_gold_deals[state] IN { "won", "lost" })
+
+Abschlussquote = DIVIDE([Gewonnene Deals], [Abgeschlossene Deals])
+
+Kaufvolumen =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(SUM(techsales_gold_purchases[amount_eur]), techsales_gold_purchases[snapshot_id] = ExportID)
+
+Kundenaktivitäten =
+    VAR ExportID = [Aktiver Export]
+    RETURN CALCULATE(COUNTROWS(techsales_gold_activities), techsales_gold_activities[snapshot_id] = ExportID)
+`;
+  if (commit('Bericht','DAX-Definitionen für Power BI exportiert')) downloadFile('TechSales-Kennzahlen.dax',dax);
+}
+const manualCases=[
+  ['real-case','Vertriebsfall vom Lead bis zur Übergabe','Firma und Deal pflegen, Angebot und Verhandlung dokumentieren, Termin importieren und den Deal als gewonnen erfassen.'],
+  ['ux','Einarbeitung mit fünf Testpersonen','Mindestens vier von fünf Personen finden selbstständig die Firmenanlage, Dealmaske und den Phasenwechsel.'],
+  ['external','Anbindung im Zielsystem','Fabric-Datenlauf, Power-BI-Zugriff und SAP-Zuweisung mit berechtigten Testkonten prüfen.'],
+];
+function linksComplete(data) {
+  return data.contacts.every(row=>rowBy('companies',row.company,data))&&data.purchases.every(row=>rowBy('companies',row.company,data))&&data.deals.every(row=>rowBy('companies',row.company,data)&&pipelineFor(row,data)&&phaseFor(row,data)&&(!row.contact||rowBy('contacts',row.contact,data)?.company===row.company))&&data.activities.every(row=>rowBy('companies',row.company,data)&&(!row.deal||rowBy('deals',row.deal,data)?.company===row.company));
+}
+function runChecks() {
+  if (!isAdmin()) return;
+  const unique=(items,key)=>new Set(items.map(item=>folded(item[key]))).size===items.length;
+  const quoteCsv=parseCsv('Firma;Notiz\r\n"A; B";"Notiz mit ""Zitat"""\r\n');
+  const sampleState=structuredClone(state);
+  sampleState.companies.push({id:'__referenz-unternehmen',payment:'verzug',demand:'hoch'});
+  const sample={company:'__referenz-unternehmen',pipeline:defaultPipeline,stage:'gewonnen',amount:12000};
+  const open={...sample,stage:sampleState.pipelines[0].phases[0].id};
+  const correctOpen=Math.min(99,Math.max(1,phaseFor(open,sampleState).chance-15+5));
+  const roleChecks=state.roles.filter(item=>item.scope==='teams').every(item=>state.companies.every(company=>canReadCompany(company,item)===teamsFor(item).includes(company.owner)));
+  const results=[
+    ['links','Firmen- und Dealbezüge',linksComplete(state),'Kontakte, Käufe, Deals und Kundenaktivitäten haben gültige Firmenbezüge.'],
+    ['unique','Eindeutige Stammdaten',unique(state.companies,'name')&&unique(state.contacts,'email'),'Firmennamen und Kontaktadressen sind eindeutig.'],
+    ['access','Teamzugriff',roleChecks,'Teamrollen sehen nur Firmen der eigenen Teams und der Unterrollen.'],
+    ['forecast','Prognoseregel',probabilityInfo(open,sampleState).value===correctOpen&&weightedCents(sample,sampleState)===1200000&&weightedCents({...sample,stage:'verloren'},sampleState)===0,'Offene Werte berücksichtigen Flags. Gewonnen zählt 100 %, verloren 0 %.'],
+    ['import','CSV- und Datumsparser',quoteCsv[1]?.[0]==='A; B'&&quoteCsv[1]?.[1]==='Notiz mit "Zitat"'&&importDate('31.02.2026')===''&&importDate('3.12.2026')==='2026-12-03','Trennzeichen, Anführungszeichen und ungültige Kalenderdaten geprüft.'],
+  ];
+  const at=new Date().toISOString();
+  if (commit('Test',`Lokale Systemprüfung: ${results.filter(([, ,ok])=>ok).length} von ${results.length} bestanden`,data=>{
+    const manual=data.evaluation.filter(item=>item.type==='Manuell');
+    data.evaluation=[...results.map(([id,title,ok,note])=>({id,title,status:ok?'Bestanden':'Nicht bestanden',note,type:'Automatisch',at})),...manual];
+  })) saved('Lokale Systemprüfung durchgeführt.',false);
+}
+function editTest(id) {
+  if (!isAdmin()) return;
+  const test=manualCases.find(item=>item[0]===id);
+  if (!test) return;
+  const prior=state.evaluation.find(item=>item.id===id);
+  entityForm(test[1],'manual-test',id,selectField('Ergebnis','status',choices(['Offen','Bestanden','Nicht bestanden']),prior?.status??'Offen',{placeholder:'',wide:true})+textarea('Testvermerk','note',prior?.note,true),{description:test[2],submit:'Testergebnis speichern'});
+}
+function saveTest(form) {
+  if (!isAdmin()) return;
+  const test=manualCases.find(item=>item[0]===form.dataset.id);
+  const {status,note}=formValues(form);
+  if (!test||!note||!['Offen','Bestanden','Nicht bestanden'].includes(status)) return formError('Ergebnis und Testvermerk sind erforderlich.');
+  const item={id:test[0],title:test[1],status,note,type:'Manuell',at:new Date().toISOString()};
+  if (commit('Test',`Manueller Test: ${item.title} · ${status}`,data=>updateRecord(data,'evaluation',item),item.id)) saved('Testergebnis dokumentiert.');
+}
+function auditSelection() {
+  const {query,category}=filters.protokoll;
+  return state.audit.filter(item=>(!category||item.category===category)&&match(query,item.summary,item.role,item.record));
+}
+function auditRows() {
+  const rows=auditSelection().map(item=>`<tr><td>${h(formatTimestamp.format(new Date(item.at)))}</td><td>${h(item.role)}</td><td>${badge(item.category)}</td><td class="wrap">${h(item.summary)}</td><td class="wrap">${h(item.record||'–')}</td></tr>`);
+  return table(['Zeitpunkt','Rolle','Bereich','Aktivität','Datensatz-ID'],rows,'Keine Aktivitäten in dieser Auswahl.');
+}
+function auditPage() {
+  const tests=[...state.evaluation.filter(item=>item.type==='Automatisch'),...manualCases.map(([id,title,note])=>state.evaluation.find(item=>item.id===id)??{id,title,note,status:'Offen',type:'Manuell'})];
+  const testRows=tests.map(item=>`<tr><td class="wrap">${item.type==='Manuell'?linkButton(item.title,'edit-test',item.id):h(item.title)}</td><td>${h(item.type)}</td><td>${badge(item.status,item.status==='Bestanden'?'mint':item.status==='Nicht bestanden'?'rose':'gold')}</td><td class="wrap">${h(item.note)}</td><td>${item.at?h(formatTimestamp.format(new Date(item.at))):'–'}</td></tr>`);
+  const categories=choices([...new Set(state.audit.map(item=>item.category))].sort());
+  return `${heading('Protokoll & Tests','Änderungen für Evaluation und fachliche Abnahme nachvollziehen.',action('Systemprüfung ausführen','run-checks',{icon:'check',type:'primary'}))}
+    ${sectionCard('Testergebnisse',table(['Testfall','Art','Status','Prüfkriterium oder Vermerk','Letzter Test'],testRows))}
+    <div class="filters section-gap">${findFilter('protokoll','Protokoll durchsuchen')}${selectFilter('protokoll','category','Bereich',categories,'Alle Bereiche')}${action('Protokoll als CSV','export-audit')}</div>${dataPanel('filtered',auditRows())}<p class="source-note">Die lokale Demo speichert die letzten 1.200 Protokolleinträge. Kundenbezogene Gesprächsinhalte stehen im jeweiligen Firmenprofil.</p>`;
+}
+function exportAudit() {
+  if (!isAdmin()) return;
+  const rows=auditSelection().map(item=>[item.at,item.role,item.category,item.summary,item.record]);
+  if (commit('Bericht','Aktivitätsprotokoll exportiert')) downloadFile('TechSales-Aktivitaetsprotokoll.csv',csvText([['Zeitpunkt UTC','Rolle','Bereich','Aktivität','Datensatz-ID'],...rows]),'text/csv;charset=utf-8');
+}
+
+
+const conversationExample=`Kunde: Wir brauchen ein zentrales Dashboard für die Vertriebszahlen unserer drei Standorte. Unser Budget liegt bei 25.000 Euro.
+TechSales: Wir haben vereinbart, mit einem Pilotprojekt an einem Standort zu starten.
+Kunde: Wie werden unsere Excel-Daten übernommen?
+TechSales: Ich schicke bis Freitag ein Angebot mit dem Ablauf für den Pilotbetrieb.
+Kunde: Wir prüfen intern, wer die Freigabe erteilt.`;
+const maxTranscriptLength=24000;
+const noteRules=[
+  ['Offene Fragen',/\?|\b(?:noch (?:offen|unklar|nicht entschieden|zu klären)|offene fragen?)\b/i],
+  ['Nächste Schritte',/\b(?:nächste[rn]? (?:schritt|termin)|nachfassen|wiedervorlage)\b|\b(?:ich|wir|sie|bitte)\b.{0,70}\b(?:schick\w*|send\w*|meld\w*|prüf\w*|liefer\w*|bestätig\w*|(?:vor)?bereit\w*|vereinbaren|klären)\b/i],
+  ['Vereinbarungen',/\b(?:vereinbart|vereinbarung\w*|beschlossen|festgelegt|zugestimmt|einverstanden|freigegeben|geeinig\w*)\b/i],
+  ['Bedarf und Rahmen',/\b(?:brauchen|benötig\w*|such\w*|wünsch\w*|kritisch|anforderung\w*|bedarf|budget|ziel|voraussetzung\w*)\b/i],
+];
+function conversationButton(command='ai-conversation',id='') {
+  return action('KI-Gesprächsnotiz',command,{type:'secondary conversation-button',icon:'sparkles',id});
+}
+function transcriptSentences(transcript) {
+  const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('de',{granularity:'sentence'}):null;
+  const lines=transcript.split(/\r?\n/).map(line=>line.trim()).filter(line=>line&&!/^(?:WEBVTT\b|\d+$|(?:\d{1,2}:)?\d{2}:\d{2}[.,]\d+\s+-->)/i.test(line));
+  const segments=lines.flatMap(line=>{
+    const body=line.replace(/^\[?(?:\d{1,2}:)?\d{2}:\d{2}(?:[.,]\d+)?\]?\s*(?:[-–]\s*)?/,'').replace(/^[-•]\s+/,'');
+    const speakerTag=body.match(/^<v\s+([^<>]+)>/i);
+    const speakerLabel=body.match(/^([\p{L}][\p{L}\p{M} .–-]{0,28}):\s+/u);
+    const speaker=(speakerTag?.[1]??speakerLabel?.[1]??'').trim();
+    const clean=body.slice((speakerTag??speakerLabel)?.[0].length??0)
+      .replace(/<\/?(?:v|c|i|b|u)(?:[\s.][^<>]*)?>/gi,'').replace(/\s+/g,' ');
+    const sentences=segmenter?[...segmenter.segment(clean)].map(item=>item.segment.trim()):clean.split(/(?<=[.!?])\s+/);
+    return sentences.map(text=>({speaker,text}));
+  });
+  return segments.filter(item=>/[\p{L}\p{N}]/u.test(item.text));
+}
+function draftFromTranscript(transcript) {
+  const groups=new Map(noteRules.map(([label])=>[label,[]]));
+  const context=[];
+  const seen=new Set();
+  for (const {speaker,text} of transcriptSentences(transcript)) {
+    const sentence=speaker?`${speaker}: ${text}`:text;
+    if (seen.has(sentence)) continue;
+    seen.add(sentence);
+    const rule=noteRules.find(([,pattern])=>pattern.test(sentence));
+    const group=rule?groups.get(rule[0]):context;
+    if (group.length<3) group.push(sentence.length>350?`${sentence.slice(0,349).trimEnd()}…`:sentence);
+  }
+  return [['Gesprächsüberblick',context],...['Bedarf und Rahmen','Vereinbarungen','Nächste Schritte','Offene Fragen'].map(label=>[label,groups.get(label)])]
+    .filter(([,sentences])=>sentences.length)
+    .map(([label,sentences])=>`${label}\n${sentences.map(sentence=>`• ${sentence}`).join('\n')}`).join('\n\n');
+}
+function openConversation(companyId='',dealId='') {
+  if (!canWrite('activities')||!companyOptions().length) return;
+  if (companyId&&!readable('companies',companyId)) return;
+  const draftFields=`<fieldset id="conversation-draft" class="form-grid wide conversation-draft" hidden disabled><legend>Notizentwurf</legend>${input('Titel der Notiz','noteTitle','Gesprächsnotiz',{wide:true})}${textarea('Notiz bearbeiten','noteBody','',true,6200)}<p class="sub wide">Prüfe den Entwurf vor dem Speichern. Die Notiz erscheint in der Kundenhistorie.</p></fieldset>`;
+  const sources=`<details class="wide conversation-sources"><summary>Weitere Gesprächsquellen</summary><div class="form-grid">${selectField('Vorhandene Kundenaktivität','activity',[],'',{required:false,placeholder:'Firma auswählen'})}<label>Transkriptdatei (.txt, .vtt oder .srt)<input type="file" name="transcriptFile" accept=".txt,.vtt,.srt,text/plain,text/vtt"></label></div></details>`;
+  const tools=`<div class="wide actions wrap-actions"><button class="primary" type="button" data-generate-note>${ic('sparkles')} Notiz generieren</button><button class="secondary" type="button" data-load-example>Beispiel laden</button></div><p class="sub wide conversation-status" role="status" id="conversation-status"></p>`;
+  entityForm('KI-Gesprächsnotiz','conversation','',
+    selectField('Firma','company',companyOptions(),companyId)
+    +selectField('Verkaufschance (optional)','deal',[],'',{required:false,placeholder:'Nur der Firma zuordnen'})
+    +sources+textarea('Gesprächstranskript','transcript','',true,maxTranscriptLength)+tools+draftFields,
+    {wide:true,description:'Die KI-Demo fasst Aussagen aus dem Transkript anhand von Regeln zusammen. Der Text bleibt im Browser.',submit:'Notiz speichern'});
+  const form=modalInner.querySelector('#entity-form');
+  refreshConversationSources(form,dealId);
+  form.querySelector('button[type="submit"]').disabled=true;
+  form.querySelector('[data-generate-note]').addEventListener('click',()=>generateConversationDraft(form));
+  form.querySelector('[data-load-example]').addEventListener('click',()=>setConversationTranscript(form,conversationExample,'Beispieltranskript geladen.'));
+  form.addEventListener('input',event=>{
+    if (event.target.name==='transcript') invalidateConversationDraft(form);
+  });
+  form.addEventListener('change',event=>{
+    const {name,value}=event.target;
+    if (name==='company') {
+      const hadSource=Boolean(form.elements.activity.value);
+      refreshConversationSources(form);
+      if (hadSource) setConversationTranscript(form,'','Die Firma wurde gewechselt. Wähle eine passende Gesprächsquelle.');
+    } else if (name==='activity'&&value) {
+      const activity=readable('activities',value);
+      if (activity?.company===form.elements.company.value) {
+        setConversationTranscript(form,activity.body,'Kundenaktivität geladen.');
+        form.elements.activity.value=value;
+        if (activity.deal) form.elements.deal.value=activity.deal;
+      }
+    } else if (name==='transcriptFile') readConversationFile(form);
+  });
+}
+function refreshConversationSources(form,dealId='') {
+  const company=form.elements.company.value;
+  const deals=visible('deals').filter(deal=>deal.company===company);
+  form.elements.deal.innerHTML=option('','Nur der Firma zuordnen',dealId)+deals.map(deal=>option(deal.id,deal.title,dealId)).join('');
+  form.elements.deal.disabled=!deals.length;
+  const activities=visible('activities').filter(item=>item.company===company&&item.body?.trim()&&item.source!=='KI-Demo'&&['Anruf','Notiz','Demo','Verhandlung','Termin'].includes(item.kind));
+  activities.sort((a,b)=>b.date.localeCompare(a.date));
+  form.elements.activity.innerHTML=option('',activities.length?'Aktivität auswählen':'Keine Gesprächsaktivität verfügbar','')+activities.map(item=>option(item.id,`${item.title} · ${showDate(item.date)}`,'')).join('');
+  form.elements.activity.disabled=!activities.length;
+}
+function invalidateConversationDraft(form) {
+  const draft=form.querySelector('#conversation-draft');
+  if (!draft.hidden) {
+    draft.hidden=true;
+    draft.disabled=true;
+    form.querySelector('button[type="submit"]').disabled=true;
+    form.querySelector('#conversation-status').textContent='Das Transkript wurde geändert. Erstelle einen neuen Entwurf.';
+  }
+}
+function setConversationTranscript(form,text,message) {
+  if (text.length>maxTranscriptLength) return formError(`Das Transkript darf höchstens ${maxTranscriptLength.toLocaleString('de-DE')} Zeichen enthalten.`);
+  form.elements.transcript.value=text;
+  form.elements.activity.value='';
+  form.elements.transcriptFile.value='';
+  invalidateConversationDraft(form);
+  formError('');
+  form.querySelector('#conversation-status').textContent=message;
+}
+async function readConversationFile(form) {
+  const input=form.elements.transcriptFile;
+  const file=input.files[0];
+  if (!file) return;
+  if (!/\.(?:txt|vtt|srt)$/i.test(file.name)||file.size>96000) return formError('Wähle ein Transkript im Format .txt, .vtt oder .srt mit maximal 96 KB.');
+  const oldTranscript=form.elements.transcript.value;
+  try {
+    const text=decodeText(await file.arrayBuffer());
+    if (form.isConnected&&input.files[0]===file&&form.elements.transcript.value===oldTranscript) setConversationTranscript(form,text,'Transkriptdatei geladen.');
+  } catch {
+    if (form.isConnected) formError('Die Transkriptdatei konnte nicht gelesen werden.');
+  }
+}
+function generateConversationDraft(form) {
+  const draft=form.querySelector('#conversation-draft');
+  const transcript=form.elements.transcript.value.trim();
+  const text=draftFromTranscript(transcript);
+  if (!text) return formError('Füge einen Gesprächstext ein oder lade das Beispiel.');
+  const deal=readable('deals',form.elements.deal.value);
+  form.elements.noteTitle.value=deal?`Gesprächsnotiz · ${deal.title}`.slice(0,120):'Gesprächsnotiz';
+  form.elements.noteBody.value=text;
+  draft.hidden=false;
+  draft.disabled=false;
+  form.querySelector('button[type="submit"]').disabled=false;
+  formError('');
+  form.querySelector('#conversation-status').textContent='Entwurf erstellt.';
+  form.elements.noteBody.focus();
+  form.elements.noteBody.setSelectionRange(0,0);
+  form.elements.noteBody.scrollTop=0;
+}
+function saveConversation(form) {
+  if (!canWrite('activities')||form.querySelector('#conversation-draft').disabled) return;
+  const {company,deal='',noteTitle:title,noteBody:body}=formValues(form);
+  if (!readable('companies',company)||!title||!body) return formError('Wähle eine Firma und vervollständige Titel und Notiz.');
+  if (deal&&readable('deals',deal)?.company!==company) return formError('Die Verkaufschance muss zur ausgewählten Firma gehören.');
+  if (commit('Kundenaktivität','Gesprächsnotiz aus KI-Demo gespeichert',data=>recordActivity(data,{company,deal,title,body,kind:'Notiz',source:'KI-Demo'}),deal||company)) {
+    saved('Gesprächsnotiz gespeichert.');
+    if (deal) viewDeal(deal);else viewCompany(company);
+  }
+}
+
+
+const pageRenderers={uebersicht:overview,interessenten:companiesPage,kontakte:contactsPage,pipeline:pipelinePage,akquise:acquisitionPage,kundenbindung:retentionPage,management:managementPage,prognose:forecastPage,unternehmen:organisation,onboarding:onboardingPage,projektplan:projectPage,daten:dataPage,protokoll:auditPage};
+const filterRenderers={interessenten:companyRows,kontakte:contactRows,pipeline:boardRows,prognose:periodDealRows,management:managementRows,protokoll:auditRows};
+function currentPage() {const key=location.hash.slice(1);return Object.hasOwn(sections,key)?key:'uebersicht';}
+function pageAllowed(page) {return !['daten','protokoll'].includes(page)||isAdmin();}
+function navGroup(title,keys,page) {
+  const visibleKeys=keys.filter(pageAllowed);
+  return visibleKeys.length?`<span class="nav-label">${h(title)}</span>${visibleKeys.map(key=>`<a class="nav-link" href="#${key}"${key===page?' aria-current="page"':''}>${ic(sections[key][1])}${h(sections[key][0])}</a>`).join('')}`:'';
+}
+function render() {
+  const page=currentPage();
+  navigation.innerHTML=navGroups.map(([title,keys])=>navGroup(title,keys,page)).join('');
+  const topRole=document.querySelector('#role-indicator');
+  topRole.innerHTML=`${ic('users')}<span>${h(role().name)}</span>`;
+  topRole.setAttribute('aria-label',`Rollenansicht wechseln: ${role().name}`);
+  document.querySelector('#global-add').hidden=!canWrite('deals')||!companyOptions().length;
+  document.querySelector('#location-label').textContent=sections[page][0];
+  document.title=`${sections[page][0]} · TechSales CRM`;
+  const alert=storageReady?'':'<p class="notice">Der Browser stellt keinen dauerhaften Speicher bereit. Änderungen gelten bis zum Schließen oder Neuladen dieser Seite.</p>';
+  content.innerHTML=alert+(pageAllowed(page)?pageRenderers[page]():`${heading('Diese Ansicht ist eingeschränkt','Wechsle für Administration und Tests in die CRM-Administration.',action('Rollenansicht wechseln','switch-role'))}`);
+}
+function setMenu(open) {sidebar.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));}
+function handleFilter(field) {
+  const page=currentPage();
+  if (!pageAllowed(page)||!Object.hasOwn(filters[page]??{},field.dataset.filter)) return;
+  filters[page][field.dataset.filter]=field.value;
+  document.querySelector('#filtered').innerHTML=filterRenderers[page]();
+}
+const actions={
+  'new-company':editCompany,'edit-company':editCompany,'view-company':viewCompany,
+  'new-contact':editContact,'edit-contact':editContact,'view-contact':viewContact,
+  'new-deal':editDeal,'edit-deal':editDeal,'view-deal':viewDeal,
+  'new-purchase':id=>editPurchase('',id),'edit-purchase':editPurchase,
+  'ai-conversation':()=>openConversation(),'company-ai-conversation':id=>openConversation(id),
+  'deal-ai-conversation':id=>{const deal=readable('deals',id);if (deal) openConversation(deal.company,id);},
+  'new-activity':id=>addActivity(id),'deal-activity':id=>{const deal=readable('deals',id);if (deal) addActivity(deal.company,id);},
+  'new-retention':editRetention,'edit-retention':editRetention,'new-acquisition':editAcquisition,'edit-acquisition':editAcquisition,
+  'switch-role':switchRole,'new-role':editRole,'edit-role':editRole,'new-pipeline':editPipeline,'edit-pipeline':editPipeline,
+  'new-offer':editOffer,'edit-offer':id=>{const offer=readable('offers',id);if(offer)editOffer(offer.deal,id);},'view-offer':viewOffer,
+  'confirm-offer-send':confirmOfferSend,'record-offer-send':recordOfferSend,'download-offer':downloadOffer,
+  'new-appointment':editAppointment,'view-appointment':viewAppointment,'preview-booking':previewBooking,
+  'download-booking':downloadBooking,'booking-import':bookingImport,'download-calendar':downloadCalendar,
+  'approve-phase':approvePhase,'run-checks':runChecks,'edit-test':editTest,'export-audit':exportAudit,
+  'new-import':openImport,'import-template':downloadImportTemplate,'commit-import':applyImport,
+  'integration-settings':integrationSettings,'embed-powerbi':embedPowerBi,'export-forecast':exportForecast,
+  'export-management':exportManagement,'export-training':exportTraining,'export-customers':exportCustomers,
+  'export-lakehouse':exportLakehouse,'export-dax':exportDax,search:openSearch,close:()=>modal.close(),
+};
+const entitySubmissions={
+  companies:saveSalesForm,contacts:saveSalesForm,deals:saveSalesForm,purchases:saveSalesForm,activities:saveSalesForm,
+  conversation:saveConversation,acquisition:saveSalesForm,retention:saveSalesForm,pipelines:saveBlueprint,roles:saveRole,'switch-role':changeRole,
+  offers:saveOffer,appointments:saveAppointment,'booking-preview':previewBookingSubmit,'booking-import':saveBookingImport,
+  'phase-approval':saveApproval,'manual-test':saveTest,'import-preview':previewImport,integrations:saveIntegrationSettings,
+};
+document.querySelector('.search-icon').innerHTML=ic('search');
+document.querySelector('.add-icon').innerHTML=ic('plus');
+menu.innerHTML=ic('menu');
+menu.addEventListener('click',()=>setMenu(!sidebar.classList.contains('open')));
+window.addEventListener('hashchange',()=>{setMenu(false);render();window.scrollTo(0,0);content.focus({preventScroll:true});});
+window.addEventListener('storage',event=>{
+  if (event.key===storageKey&&!modal.open) {state=loadState();render();}
+});
+document.addEventListener('click',event=>{
+  if (event.target.closest('.skip')) {event.preventDefault();content.focus();return;}
+  if (event.target.closest('nav a')) setMenu(false);
+  const button=event.target.closest('[data-action]');
+  if (!button||button.disabled) return;
+  const {action:command,id}=button.dataset;
+  if (['add-phase','move-phase','remove-phase'].includes(command)) changeBlueprint(command,button);
+  else actions[command]?.(id);
+});
+document.addEventListener('input',event=>{
+  if (event.target.id==='global-query') document.querySelector('#search-results').innerHTML=searchResults(event.target.value);
+  if (event.target.matches('input[data-filter]')) handleFilter(event.target);
+});
+document.addEventListener('change',event=>{
+  const field=event.target, form=field.form;
+  if (field.matches('select[data-filter]')) handleFilter(field);
+  if (field.matches('input[data-training]')) trackTraining(field);
+  if (form?.dataset.entity==='deals') updateDealFields(form,field);
+  if (form?.dataset.entity==='import-preview'&&field.name==='kind') {form.elements.file.value='';updateImportForm();}
+});
+document.addEventListener('submit',async event=>{
+  const form=event.target;
+  if (form.id==='team-form') {event.preventDefault();saveTeam(form);}
+  if (form.id==='entity-form') {
+    event.preventDefault();
+    try {await entitySubmissions[form.dataset.entity]?.(form);} catch (error) {
+      console.error(error);
+      formError('Die Aktion konnte nicht abgeschlossen werden. Prüfe die Eingaben und versuche es erneut.');
+    }
+  }
+});
+render();
+
+</script>
+</body>
+</html>
